@@ -1,0 +1,2 @@
+Baloo 2 by Ek Type, licensed under the SIL Open Font License 1.1 (https://openfontlicense.org).
+three.js is MIT licensed (see the header of three.min.js).
