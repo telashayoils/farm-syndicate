@@ -152,6 +152,13 @@ body.ontitle>:not(#title):not(#c):not(#load){visibility:hidden!important}
 .troop .ub{font-size:13px}
 .xclose{position:sticky;top:0;float:right;margin:-6px -4px 0 0;width:40px;height:40px;border-radius:50%;border:0;background:#5a3a1e;color:#ffd84d;font:800 24px/40px "Baloo 2",sans-serif;cursor:pointer;z-index:2;box-shadow:0 2px 0 #0005}
 
+
+.ugrid.farms{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.farmt{border-color:color-mix(in srgb,var(--oc) 55%,#ecd9a8)}.farmt.next{background:#fffbea}.farmt.locked{opacity:.55;filter:grayscale(.6)}
+.fic{background:radial-gradient(circle at 50% 40%,#fff,color-mix(in srgb,var(--oc,#ccc) 30%,#f3dfae))}.fic .ic,.fic svg{width:46px;height:46px}
+.backb{border:0;background:none;color:#7a3a1a;font:800 16px "Baloo 2",sans-serif;cursor:pointer;min-height:36px;padding:0 4px}
+.fban{display:flex;align-items:center;gap:12px;border-radius:16px;padding:10px 12px;margin:4px 0 6px;background:linear-gradient(90deg,color-mix(in srgb,var(--oc) 35%,#fff8e6),#fff8e6);border:2px solid color-mix(in srgb,var(--oc) 60%,#ecd9a8)}
+.fban b{display:block;font-size:20px;line-height:1.1}.fban small{display:block;color:#5a3a1e;font-size:13px;line-height:1.3}.farmt .uth .badge{width:24px;height:24px;top:-4px;left:-4px}.fic.big{width:62px;height:62px;border-radius:16px;display:grid;place-items:center;flex:none}.fic.big svg{width:52px;height:52px}
 .ugrid.two{grid-template-columns:1fr 1fr}.ut.live{border-color:#5cbf4a;background:#f0ffe9}
 .seg button .ci{width:16px;height:16px}
 .rav{width:34px;height:34px;border-radius:50%;background:var(--c);padding:4px;flex:none;display:grid;place-items:center}.rav svg{width:100%;height:100%}
@@ -319,8 +326,8 @@ body.inbattle #hud,body.inbattle .bar,body.inbattle #menu,body.inbattle #hint{di
  <div class="pill" style="color:#fff"><small>Bag</small><span id="bag">0/6</span></div>
  <div class="pill" style="color:#fff" id="oilsP"><small>Oils</small><span id="oils">1/8</span></div>
  <div class="pill mkpill" id="mkP"><small>Mandi</small><span id="mkS">50%</span></div>
- <div class="pill"><span id="stars">★ 3.0</span><small id="combo"></small></div>
  <button id="mute" aria-label="Sound on"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="waves" d="M16 8a5 5 0 010 8M18.5 5.5a8.5 8.5 0 010 13" stroke="#fff" stroke-width="2" fill="none"/></svg></button>
+ <div class="pill"><span id="stars">★ 3.0</span><small id="combo"></small></div>
  <div class="pill" id="ctP" hidden></div>
  <button id="boost">2× speed · watch ad</button>
 </div>
@@ -565,6 +572,8 @@ const ICO={
  wheel:SV('<circle cx="24" cy="24" r="18" fill="#ffd84d" stroke="#7a4300" stroke-width="3"/><path d="M24 6v36M6 24h36M11 11l26 26M37 11 11 37" stroke="#d9481c" stroke-width="3"/><circle cx="24" cy="24" r="5" fill="#fff" stroke="#7a4300" stroke-width="2.5"/>'),
  goals:SV('<circle cx="24" cy="24" r="18" fill="#fff" stroke="#d9481c" stroke-width="4"/><circle cx="24" cy="24" r="11" fill="#fff" stroke="#d9481c" stroke-width="4"/><circle cx="24" cy="24" r="4" fill="#d9481c"/><path d="M24 24l14-14M33 8h6v6" stroke="#2b3a4a" stroke-width="3" fill="none" stroke-linecap="round"/>'),
  cal:SV('<rect x="6" y="10" width="36" height="32" rx="4" fill="#fff" stroke="#6b4423" stroke-width="2.5"/><rect x="6" y="10" width="36" height="9" rx="3" fill="#d9481c"/><path d="M15 6v8M33 6v8" stroke="#6b4423" stroke-width="3" stroke-linecap="round"/><path d="M16 30l5 5 10-11" stroke="#3f8f3a" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
+ lock:SV('<rect x="10" y="21" width="28" height="21" rx="4" fill="#9aa7b4" stroke="#2b3a4a" stroke-width="2.5"/><path d="M16 21v-6a8 8 0 0116 0v6" fill="none" stroke="#2b3a4a" stroke-width="4"/><circle cx="24" cy="31" r="3.5" fill="#2b3a4a"/>'),
+ farm:SV('<path d="M6 40h36" stroke="#6b4423" stroke-width="3"/><path d="M24 40V14" stroke="#3f7a22" stroke-width="4"/><g fill="currentColor" stroke="#5a3a1e" stroke-width="2"><circle cx="24" cy="10" r="6"/><circle cx="17" cy="17" r="5.5"/><circle cx="31" cy="17" r="5.5"/><circle cx="17" cy="27" r="5"/><circle cx="31" cy="27" r="5"/></g><path d="M24 30c-5-1-9-5-10-9M24 30c5-1 9-5 10-9" stroke="#3f7a22" stroke-width="3" fill="none"/>'),
  rats:SV('<ellipse cx="24" cy="28" rx="13" ry="9" fill="#8d8d8d" stroke="#3a3a3a" stroke-width="2.5"/><circle cx="35" cy="22" r="5" fill="#8d8d8d" stroke="#3a3a3a" stroke-width="2.5"/><circle cx="37" cy="21" r="1.5" fill="#000"/><path d="M11 30c-6 0-6 8 0 8" fill="none" stroke="#e8a0a0" stroke-width="2.5"/>'),
 };
 const ic=(k,cls='')=>`<i class="ic ${cls}">${ICO[k]||ICO.up}</i>`;
@@ -1064,18 +1073,35 @@ function uTile(x,hot){const can=S.coins>=x.c,e=eta(x.c);
  return `<div class="ut ${hot?'hot':''}"><div class="uth">${ic(x.ic||'up')}${x.lv!=null?`<span class="lvp">Lv ${x.lv}</span>`:''}</div><b class="utn">${x.t}</b><small class="utw">${hot?x.why:x.w}</small>
  <button class="ub ${x.c<=0||can?'ok':''}" data-h="${x.a}" ${x.c>0&&!can?'disabled':''}>${x.c>0?`${ic('coin','ci')}${fmt(x.c)}`:'Open'}</button>${e&&!can?`<em class="ueta">${e}</em>`:''}</div>`}
 function hubTabs(items,picks){const on=lines.filter(l=>l.on),hex=o=>'#'+OILS[o].oc.toString(16).padStart(6,'0');
- const T=[['fix',`Fix now${picks.filter(p=>p.p>1).length?` <b class="tb">${picks.filter(p=>p.p>1).length}</b>`:''}`],['shop','Shop & depot'],...on.map(L=>['farm:'+L.i,`<i class="dot" style="background:${hex(L.i)}"></i>${L.o.n}`]),['more','More']];
- return `<div class="htabs">${T.map(t=>`<button class="${HTAB===t[0]?'on':''}" data-ht="${t[0]}">${t[1]}</button>`).join('')}</div>`}
-function drawHub(force){const items=hubItems(),picks=hubPicks(items),key=JSON.stringify([HTAB,items.map(x=>[x.a,x.c,S.coins>=x.c]),picks.map(p=>p.a),Math.floor(S.coins/1000)]);
+ const T=[['fix',`Fix now${picks.filter(p=>p.p>1).length?` <b class="tb">${picks.filter(p=>p.p>1).length}</b>`:''}`],['shop','Shop & depot'],['farms','Farms'],['more','More']];
+ return `<div class="htabs">${T.map(t=>`<button class="${HTAB===t[0]||(t[0]==='farms'&&HTAB.startsWith('farm:'))?'on':''}" data-ht="${t[0]}">${t[1]}</button>`).join('')}</div>`}
+const ohex=o=>'#'+OILS[o].oc.toString(16).padStart(6,'0');
+const PADIC={plots:'plots',tower:'shield',press:'press',farmer:'fhire',cart:'cart'};
+function padsFor(i){return SEQ.filter(d=>d.line===i&&d.kind!=='line'&&PADIC[d.kind]&&!S.bought.includes(d.id))}
+function farmGrid(){return `<p class="hsub">Tap a farm to set it up and level it up. Unlock the next farm when you have the coins.</p><div class="ugrid farms">`+OILS.map((o,i)=>{const L=lines[i],on=L.on,prev=i===0||lines[i-1].on,d=SEQ.find(x=>x.id==='line'+i);
+  const lv=FLV.reduce((a,f)=>a+LV(i,f.k),0),pend=on?padsFor(i).length:0;
+  if(on)return `<div class="ut farmt" style="--oc:${ohex(i)}"><div class="uth fic" style="color:${ohex(i)}">${ICO.farm}${pend?`<span class="cnt">${pend}</span>`:''}</div><b class="utn">${o.n}</b><small class="utw">${pend?`${pend} thing${pend>1?'s':''} to set up`:'All set up'} · ${lv} levels</small><button class="ub ok" data-h="ft:${i}">Open ›</button></div>`;
+  if(prev&&d){const c=d.cost-(d.paid||0),can=S.coins>=c;return `<div class="ut farmt next" style="--oc:${ohex(i)}"><div class="uth fic" style="color:${ohex(i)}">${ICO.farm}<i class="ic badge">${ICO.lock}</i></div><b class="utn">${o.n}</b><small class="utw">New oil, new customers</small><button class="ub ${can?'ok':''}" data-h="unl:${i}" ${can?'':'disabled'}>Unlock · ${ic('coin','ci')}${fmt(c)}</button>${can?'':`<em class="ueta">${eta(c)}</em>`}</div>`}
+  return `<div class="ut farmt locked"><div class="uth fic">${ICO.lock}</div><b class="utn">${o.n}</b><small class="utw">Unlock ${OILS[i-1].n} first</small><button class="ub" disabled>Locked</button></div>`}).join('')+'</div>'}
+function farmDetail(i){const L=lines[i],o=OILS[i],nF=S.bought.includes('farmer'+i)?1+LV(i,'fhire'):0,pads=padsFor(i),items=hubItems().filter(x=>x.g==='farm:'+i).sort((p,q)=>p.c-q.c);
+ let h=`<button class="backb" data-ht="farms">‹ All farms</button><div class="fban" style="--oc:${ohex(i)}"><div class="fic big" style="color:${ohex(i)}">${ICO.farm}</div><div><b>${o.n} farm</b><small>${L.plots.filter(p=>p.on).length} fields · ${nF} farmer${nF===1?'':'s'} · ${L.q} sacks at press · ${L.out} bottles ready</small></div></div>`;
+ if(pads.length)h+=`<h4 class="rsec">Set up</h4><div class="ugrid">${pads.map(d=>uTile({a:'pad:'+d.id,ic:PADIC[d.kind],t:d.name,w:{plots:'More crops growing at once',tower:'Shoots rats that eat your crops',press:'Presses seeds into oil faster',farmer:'Picks crops and carries them to the press',cart:'Carries bottles to the depot'}[d.kind],c:d.cost-(d.paid||0)})).join('')}</div>`;
+ h+=`<h4 class="rsec">Level up</h4><div class="ugrid">${items.map(x=>uTile(x)).join('')||'<p>Set this farm up first.</p>'}</div>`;return h}
+
+function drawHub(force){const items=hubItems(),picks=hubPicks(items),key=JSON.stringify([HTAB,items.map(x=>[x.a,S.coins>=x.c]),picks.map(p=>p.a),SEQ.map(d=>S.bought.includes(d.id)?1:S.coins>=d.cost-(d.paid||0)?2:0).join('')]);
  const top=$('hubTop');if(top)top.innerHTML=hubTop();if(!force&&key===hubKey)return;hubKey=key;
  let h=`<div class="hubtop" id="hubTop">${hubTop()}</div>${hubTabs(items,picks)}`;
  if(HTAB==='fix')h+=`<p class="hsub">These fix what is slowing your mill right now.</p><div class="ugrid">${picks.map(p=>uTile(p,p.p>1)).join('')||'<p>All set for now.</p>'}</div>`;
  else if(HTAB==='more')h+=`<div class="ugrid">${[['go:branch','branch','Branches','Shops in other cities'],['go:mandi','mandi','Mandi','Win towns, upgrade brand'],['go:raid','raid','Raid','Loot rival mills'],['go:bottles','bottle','Bottles','Every sale worth more'],['go:helper','helper','Helper settings','Trip size and shelf limits']].map(([a,i,t,w])=>uTile({a,ic:i,t,w,c:0})).join('')}</div>`;
+ else if(HTAB==='farms')h+=farmGrid();
+ else if(HTAB.startsWith('farm:'))h+=farmDetail(+HTAB.slice(5));
  else{const list=items.filter(x=>x.g===HTAB).sort((p,q)=>p.c-q.c);h+=`<div class="ugrid">${list.map(x=>uTile(x)).join('')||'<p>Nothing to upgrade here yet.</p>'}</div>`}
  $('hubBody').innerHTML=h}
 function hubTop(){return `${ic('coin','ci2')}<div><b>${fmt(S.coins)}</b><small>Earning ~${fmt(ipm())}/min</small></div>`}
 function hubAct(a){const [t,v]=a.split(':');
  if(t==='go'){$('hub').hidden=true;if(v==='mandi'){$('mkW').hidden=false;drawMandi(true)}else if(v==='raid'){$('raidP').hidden=false;drawRaid()}else if(v==='helper'){drawHelper();$('hp').hidden=false}else{ETAB=v;$('emp').hidden=false;drawEmp(true)}return}
+ if(t==='ft'){HTAB='farm:'+v;drawHub(true);$('hub').querySelector('.box').scrollTop=0;return}
+ if(t==='unl'||t==='pad'){const d=SEQ.find(x=>x.id===(t==='unl'?'line'+v:v));if(d&&!S.bought.includes(d.id)){const c=d.cost-(d.paid||0);if(S.coins>=c){S.coins-=c;d.paid=0;buy(d);banner(t==='unl'?`${OILS[+v].n} farm unlocked!`:`${d.name} ready`,true,2.5);if(t==='unl')HTAB='farm:'+v}}drawHub(true);return}
  if(t==='xs'){const c=expCost()-EXP.paid;if(S.coins>=c&&shopCap()<1000){S.coins-=c;expandShop()}}
  else if(t==='u'){const u=UPS.find(q=>q.id===v),lv=S.up[u.id]||0,c=u.cost(lv)-(u.paid||0);if(S.coins>=c&&lv<u.max){S.coins-=c;u.paid=0;S.up[u.id]=lv+1;u.on(lv+1);SFX.buy();burst(u.x,.6,u.z,0x7cc0ff,24,6);banner(`${u.name} upgraded to level ${lv+1}`,true,2.5)}}
  else empAct(a,null);
