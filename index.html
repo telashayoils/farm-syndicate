@@ -28,6 +28,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:#aee0ff;font:16px/1.2 
 #hint{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);background:#2b1a08e6;color:#ffe066;padding:8px 16px;border-radius:14px;font-weight:800;font-size:17px;text-align:center;max-width:92vw;z-index:3}
 #hint:empty{display:none}
 .lbl{position:absolute;left:0;top:0;white-space:nowrap;font-weight:800;font-size:14px;color:#fff;text-shadow:0 2px 0 #0009,0 0 4px #0008;text-align:center;line-height:1.05}
+
+.lbl.upm{pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:3px;background:linear-gradient(#5cbf4a,#2f8a2a);color:#fff;border-radius:16px;padding:2px 10px 2px 4px;box-shadow:0 3px 0 #1f5d12,0 4px 10px #0005;font-size:13px;text-shadow:none;animation:upb 1.4s ease-in-out infinite;border:2px solid #fff}
+.lbl.upm .ic{width:22px;height:22px;filter:drop-shadow(0 1px 0 #fff)}
+@keyframes upb{50%{translate:0 -5px}}
 .lbl.pad{background:#fffcf2;color:#2b1a08;text-shadow:none;border-radius:10px;padding:3px 10px;box-shadow:0 3px 0 #b88a00;font-size:15px}
 .lbl.pad b{display:block;color:#d9481c;font-size:16px}
 .lbl.pad.mini{padding:1px 8px;font-size:13px;opacity:.92}.lbl.pad.mini .nm{display:none}.lbl.pad.mini b{font-size:14px}
@@ -707,6 +711,14 @@ const EXP={x:-4.7,z:7,paid:0};EXP.g=new T.Group();EXP.g.position.set(EXP.x,0,EXP
 zone(0,0,0x7cc0ff,EXP.g);pulse(0x2f6fb0,EXP.g);EXP.g.visible=false;
 EXP.L=label(EXP.x,.8,EXP.z,'pad',()=>EXP.g.visible);
 SHL=label(-.1,2.9,5.6,'bub',()=>S.counter.length>64);
+const UPM=[];
+function mkMarker(x,y,z,tab){const m={on:false,tab};m.L=label(x,y,z,'upm',()=>m.on&&S.tut>=6&&!BT);m.L.set(`${ic('up')}<span>Upgrade</span>`);m.L.el.addEventListener('pointerdown',e=>{e.stopPropagation()});
+ m.L.el.addEventListener('click',e=>{e.stopPropagation();HTAB=m.tab;$('hub').hidden=false;drawHub(true);$('hub').querySelector('.box').scrollTop=0});UPM.push(m);return m}
+OILS.forEach((o,i)=>{const p=WP(i,0,-8.2);mkMarker(p.x,3.6,p.z,'farm:'+i)});
+mkMarker(2.2,3.7,5.2,'shop');
+setInterval(()=>{if(S.tut<6||BT)return;let items;try{items=hubItems()}catch(e){return}
+ UPM.forEach(m=>{if(m.tab==='shop'){m.on=items.some(x=>x.g==='shop'&&x.c>0&&S.coins>=x.c);return}const i=+m.tab.slice(5),L=lines[i];
+  m.on=L.on&&(padsFor(i).some(d=>S.coins>=d.cost-(d.paid||0))||items.some(x=>x.g===m.tab&&S.coins>=x.c))})},700);
 const UPS=[
  {id:'adv',x:6.2,z:3.6,name:'Billboard',what:'+30% more customers every day, longer queue',max:1e9,cost:l=>nice(300*2.3**l),req:()=>true,on:()=>{}},
  {id:'cashier',x:4.7,z:7,name:'Faster checkout',what:'Customers buy faster, more served at once',max:1e9,cost:l=>nice(250*2.2**l),req:()=>true,on:()=>{}},
@@ -1056,19 +1068,26 @@ function hubItems(){const it=[],on=lines.filter(l=>l.on);
  if(shopCap()<1000&&S.tut>=6)it.push({g:'shop',a:'xs',ic:'store',t:'Bigger shop',lv:S.shopLvl,w:`Shelf ${shopCap()} → ${shopCap(S.shopLvl+1)} bottles`,c:expCost()-EXP.paid});
  if(depCap()<5000)it.push({g:'shop',a:'dx',ic:'depot',t:'Bigger depot',lv:S.depLvl||0,w:`Holds ${depCap()} → ${depCap((S.depLvl||0)+1)} bottles`,c:depCost()});
  UPS.forEach(u=>{const lv=S.up[u.id]||0;if(S.tut>=6&&lv<u.max&&u.req())it.push({g:'shop',a:'u:'+u.id,ic:UIC[u.id]||'up',t:u.name,lv,w:u.what,c:u.cost(lv)-(u.paid||0)})});
+ SEQ.forEach(d=>{const gi={bag:['bag','Carry more bottles and seeds yourself'],seller:['helper','A helper stocks your shelf for you'],scooter:['scooter','You move 50% faster'],cold:['cold','Bottles stay fresh much longer']}[d.kind];if(gi&&!S.bought.includes(d.id)&&lines[d.req].on)it.push({g:'shop',a:'pad:'+d.id,ic:gi[0],t:d.name,w:gi[1],c:d.cost-(d.paid||0)})});
  if(S.mgr<MGR.length)it.push({g:'shop',a:'m:'+S.mgr,ic:'manager',t:'Depot manager',lv:S.mgr,w:MGR[S.mgr].n,c:mgrCost(S.mgr)});
  on.forEach(L=>FLV.forEach(f=>{const l=LV(L.i,f.k);if(f.k==='cart'&&!L.cart)return;if(f.k[0]==='f'&&f.k!=='fert'&&!S.bought.includes('farmer'+L.i))return;if(f.k==='fhire'&&l>=3)return;
   it.push({g:'farm:'+L.i,a:`f:${L.i}:${f.k}`,ic:UIC[f.k]||'plots',t:f.n,lv:l,w:f.w,c:flvCost(L.i,f.k,l),o:L.i,k:f.k})}));
  return it}
-function hubPicks(items){const P=[],find=a=>items.find(x=>x.a===a),on=lines.filter(l=>l.on);
+const STICK={};
+function hubPicks(items){const raw=hubPicksRaw(items),now=Date.now(),has=a=>a.startsWith('go:')||items.some(x=>x.a===a);
+ raw.forEach(p=>{const o=STICK[p.a];STICK[p.a]={...p,why:o&&o.until>now?o.why:p.why,since:o&&o.until>now?o.since:now,until:now+30000}});
+ for(const a in STICK){const p=STICK[a];if(p.until<now||!has(a))delete STICK[a];else{const x=items.find(y=>y.a===a);if(x){p.c=x.c;p.lv=x.lv}}}
+ let P=Object.values(STICK).filter(p=>p.p>1).sort((a,b)=>b.p-a.p||a.since-b.since).slice(0,4);
+ if(!P.length){const ch=items.filter(x=>x.c>0).sort((p,q)=>p.c-q.c)[0];if(ch)P=[{...ch,why:'Cheapest upgrade right now.',p:1}]}
+ return P}
+function hubPicksRaw(items){const P=[],find=a=>items.find(x=>x.a===a),on=lines.filter(l=>l.on);
  const dp=S.depot.length/depCap();if(dp>=.85&&find('dx'))P.push({...find('dx'),why:`Depot ${Math.round(dp*100)}% full. Carts can't unload.`,p:100});
  if(S.counter.length>=shopCap()*.9&&find('xs'))P.push({...find('xs'),why:'Shelf almost full. Sell more with a bigger shop.',p:90});
- on.forEach(L=>{if(L.q>=20){const x=find(`f:${L.i}:press`);if(x)P.push({...x,t:`${L.o.n} press`,why:`${L.q} sacks waiting at the press.`,p:80+Math.min(9,L.q/20)})}
-  const ripe=L.plots.filter(p=>p.on&&p.p>=1&&!p.claim).length;if(ripe>=3){const x=find(`f:${L.i}:fhire`)||find(`f:${L.i}:fspd`);if(x)P.push({...x,t:`${L.o.n}: ${x.t}`,why:`${ripe} ripe crops waiting to be picked.`,p:70+ripe})}});
+ on.forEach(L=>{if(L.q>=20){const x=find(`f:${L.i}:press`);if(x)P.push({...x,t:`${L.o.n} press`,why:`Sacks are piling up at the ${L.o.n.toLowerCase()} press.`,p:80})}
+  const ripe=L.plots.filter(p=>p.on&&p.p>=1&&!p.claim).length;if(ripe>=3){const x=find(`f:${L.i}:fhire`)||find(`f:${L.i}:fspd`);if(x)P.push({...x,t:`${L.o.n}: ${x.t}`,why:'Ripe crops are waiting to be picked.',p:70})}});
  if(S.rating<3){const x=find('u:helpers')||find('u:hspeed')||find('u:cashier');if(x)P.push({...x,why:'Customers leave unhappy. Serve them faster.',p:60})}
  for(const id in S.br){const b=S.br[id],sv=(b.sr||0)+(b.mr||0)>5?b.sr/(b.sr+b.mr):1;if(sv<.8){const x=cityById(id);P.push({a:'go:branch',ic:'branch',t:`${x.n} branch`,why:`Served only ${Math.round(sv*100)}% of customers. Open it to see why.`,c:0,p:50});break}}
- if(!P.length){const ch=items.filter(x=>x.c>0).sort((p,q)=>p.c-q.c)[0];if(ch)P.push({...ch,why:'Cheapest upgrade right now.',p:1})}
- return P.sort((p,q)=>q.p-p.p).slice(0,4)}
+ return P}
 function uTile(x,hot){const can=S.coins>=x.c,e=eta(x.c);
  return `<div class="ut ${hot?'hot':''}"><div class="uth">${ic(x.ic||'up')}${x.lv!=null?`<span class="lvp">Lv ${x.lv}</span>`:''}</div><b class="utn">${x.t}</b><small class="utw">${hot?x.why:x.w}</small>
  <button class="ub ${x.c<=0||can?'ok':''}" data-h="${x.a}" ${x.c>0&&!can?'disabled':''}>${x.c>0?`${ic('coin','ci')}${fmt(x.c)}`:'Open'}</button>${e&&!can?`<em class="ueta">${e}</em>`:''}</div>`}
@@ -1517,16 +1536,16 @@ function frame(now){
  depotL.set(`Depot · ${S.depot.length} bottles`);crates.forEach((m,k)=>m.visible=k<Math.ceil(S.depot.length/6));
  if(S.cash>0&&near(pp,CASH.x,CASH.z,1.3)){S.coins+=S.cash;fly(pp.x,2.3,pp.z,'+'+fmt(S.cash));burst(CASH.x,.4,CASH.z,0xf5b800,16,5);SFX.coin();S.cash=0;if(S.tut===4)S.tut=5}
  // pads
- const act=active();SEQ.forEach(d=>d.g.visible=act.includes(d));
+ const act=S.tut<6?active():[];SEQ.forEach(d=>d.g.visible=act.includes(d));
  act.forEach(d=>{d.L.set(`<span class="nm">${d.name}</span><b>${fmt(d.cost-(d.paid||0))}</b>`);
   if(near(pp,d.x,d.z,1.2)&&S.coins>0){const a=Math.min(S.coins,d.cost-(d.paid||0),Math.max(1,d.cost*dt/1.2));S.coins-=a;d.paid=(d.paid||0)+a;if(d.paid>=d.cost-1e-6)buy(d)}});
  // repeatable shop upgrades
- UPS.forEach(u=>{const lv=S.up[u.id]||0,show=S.tut>=6&&lv<u.max&&u.req();u.g.visible=show;if(!show)return;const c=u.cost(lv);
+ UPS.forEach(u=>{const lv=S.up[u.id]||0,show=false;u.g.visible=show;if(!show)return;const c=u.cost(lv);
   u.L.set(`<span class="nm">${u.name} · Lv ${lv+1}<small style="display:block;font-size:12px;color:#7a5a33">${u.what}</small></span><b>${fmt(c-(u.paid||0))}</b>`);
   if(near(pp,u.x,u.z,1.2)&&S.coins>0){const a=Math.min(S.coins,c-(u.paid||0),Math.max(1,c*dt/1.2));S.coins-=a;u.paid=(u.paid||0)+a;
    if(u.paid>=c-1e-6){u.paid=0;S.up[u.id]=lv+1;u.on(lv+1);burst(u.x,.6,u.z,0x7cc0ff,24,6);SFX.buy();banner(`${u.name} upgraded to level ${lv+1}`,true,2.5)}}});
  // shop expansion pad
- EXP.g.visible=S.tut>=6&&shopCap()<1000;
+ EXP.g.visible=false;
  if(EXP.g.visible){EXP.L.set(`<span class="nm">Bigger shop ${shopCap()}→${shopCap(S.shopLvl+1)}</span><b>${fmt(expCost()-EXP.paid)}</b>`);
   if(near(pp,EXP.x,EXP.z,1.2)&&S.coins>0){const c=expCost(),a=Math.min(S.coins,c-EXP.paid,Math.max(1,c*dt/1.2));S.coins-=a;EXP.paid+=a;if(EXP.paid>=c-1e-6)expandShop()}}
  // npcs
