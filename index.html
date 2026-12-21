@@ -114,6 +114,61 @@ body.ontitle>:not(#title):not(#c):not(#load){visibility:hidden!important}
  #zoomB button{width:42px;height:42px;font-size:24px}
  #hint{font-size:14px;padding:5px 12px}
 }
+
+/* ===== shared big panels with icon cards ===== */
+.modal2.big .box{max-width:620px;text-align:left;padding:14px 12px}.modal2.big h2{text-align:center}
+.hubtop{display:flex;align-items:center;gap:10px;background:#2b1a08;color:#ffe9b8;border-radius:14px;padding:8px 12px;margin:8px 0}.hubtop small{display:block;line-height:1.25}.hubtop b{display:block;font-size:22px;line-height:1;color:#ffd84d}.hubtop small{font-size:13px}
+.ci2{width:36px;height:36px}.ci{width:18px;height:18px;vertical-align:-3px;margin-right:3px}
+.htabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.htabs::-webkit-scrollbar{display:none}
+.htabs button{flex:none;border:2px solid #e2c98f;background:#fff8e6;color:#5a3a1e;border-radius:20px;padding:4px 12px;font:800 14px "Baloo 2",sans-serif;min-height:38px;cursor:pointer;white-space:nowrap}
+.htabs button.on{background:#5a3a1e;color:#ffd84d;border-color:#5a3a1e}.htabs .tb{background:#d9481c;color:#fff;border-radius:10px;padding:0 6px;font-size:12px}
+.htabs .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;border:1px solid #0004}
+.hsub{margin:0 2px 8px;color:#7a5a33;font-size:14px}
+.ugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:8px}
+.ut{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;border:2px solid #ecd9a8;border-radius:16px;padding:10px 8px 8px;box-shadow:0 3px 0 #e2c98f}
+.ut.hot{border-color:#ff8a5c;background:#fff4ee;box-shadow:0 3px 0 #ffb699}
+.uth{position:relative;width:58px;height:58px;border-radius:16px;background:radial-gradient(circle at 50% 35%,#fff8e0,#f3dfae);display:grid;place-items:center;margin-bottom:4px}.uth .ic{width:44px;height:44px}
+.lvp{position:absolute;bottom:-6px;right:-10px;background:#5a3a1e;color:#ffd84d;font:800 11px/16px "Baloo 2",sans-serif;border-radius:8px;padding:0 6px;border:2px solid #fff}
+.utn{font-size:15px;line-height:1.1;margin-top:4px}.utw{font-size:12px;color:#7a5a33;line-height:1.2;margin:3px 0 8px;flex:1}
+.ub{width:100%;border:0;border-radius:12px;min-height:40px;font:800 15px "Baloo 2",sans-serif;background:#ddd2bd;color:#8a7a60;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.ub.ok{background:linear-gradient(#5cbf4a,#2f8a2a);color:#fff;box-shadow:0 3px 0 #1f5d12}.ub:active{transform:translateY(2px)}
+.ueta{font-style:normal;font-size:11px;color:#a08060;margin-top:3px}
+
+.rhead{display:flex;align-items:center;gap:10px;background:#2b1a08;color:#ffe9b8;border-radius:14px;padding:8px 12px;margin:8px 0}.rhead b{display:block;font-size:20px;line-height:1.1}.rhead small{font-size:13px}
+.lg{width:46px;height:46px;border-radius:50%;background:var(--lc);display:grid;place-items:center;border:3px solid #fff8}.lg .ic{width:32px;height:32px}
+.rival{background:linear-gradient(#fff4ee,#ffe4d6);border:2px solid #ff8a5c;border-radius:16px;padding:10px;margin-bottom:10px}
+.rvt{display:flex;align-items:center;gap:10px}.rvt .ic{width:44px;height:44px}.rvt b{display:block;font-size:18px;line-height:1.1}.rvt small{color:#7a5a33;font-size:13px}
+.loot{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.loot span{background:#fff;border-radius:12px;padding:2px 10px;font-size:14px;display:flex;align-items:center;box-shadow:0 2px 0 #e2c98f}
+.startraid{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:16px;min-height:60px;font:800 22px "Baloo 2",sans-serif;color:#fff;letter-spacing:1px;background:linear-gradient(#ff6a3d,#c3360f);box-shadow:0 5px 0 #7a1f05;cursor:pointer}
+.startraid.find{background:linear-gradient(#2f8fd9,#1d5f9e);box-shadow:0 5px 0 #123e68;font-size:19px}.startraid:disabled{filter:grayscale(.8);opacity:.6}.startraid:active{transform:translateY(3px)}
+.ci3{width:34px;height:34px}
+.nextrv{display:block;margin:8px auto 0;border:0;background:none;color:#7a3a1a;font:800 14px "Baloo 2",sans-serif;text-decoration:underline;cursor:pointer;min-height:36px}
+.rsec{display:flex;justify-content:space-between;margin:12px 2px 6px;font-size:17px}.rsec span{font-size:14px;color:#7a5a33}
+.capbar{height:10px;border-radius:5px;background:#f1e6c8;overflow:hidden;margin:0 2px 8px}.capbar i{display:block;height:100%;background:linear-gradient(90deg,#5cbf4a,#2f8a2a)}
+.ugrid.tr3{grid-template-columns:repeat(3,1fr);gap:6px}.ugrid.tr3 .ut{padding:8px 5px 6px}.ugrid.tr3 .utn{font-size:13px}.ugrid.tr3 .utw{font-size:11px}
+.uth.tbig{width:66px;height:66px;background:none}.uth.tbig .ic{width:62px;height:62px}
+.cnt{position:absolute;bottom:-4px;right:-12px;background:#d9481c;color:#fff;font:800 14px/20px "Baloo 2",sans-serif;border-radius:10px;padding:0 7px;border:2px solid #fff}
+.uth .badge{position:absolute;top:-6px;left:-8px;width:26px;height:26px;background:#fff;border-radius:50%;padding:2px;box-shadow:0 1px 3px #0004}
+.troop .ub{font-size:13px}
+.xclose{position:sticky;top:0;float:right;margin:-6px -4px 0 0;width:40px;height:40px;border-radius:50%;border:0;background:#5a3a1e;color:#ffd84d;font:800 24px/40px "Baloo 2",sans-serif;cursor:pointer;z-index:2;box-shadow:0 2px 0 #0005}
+
+.ugrid.two{grid-template-columns:1fr 1fr}.ut.live{border-color:#5cbf4a;background:#f0ffe9}
+.seg button .ci{width:16px;height:16px}
+.rav{width:34px;height:34px;border-radius:50%;background:var(--c);padding:4px;flex:none;display:grid;place-items:center}.rav svg{width:100%;height:100%}
+.mkcard.rv .mkhead{align-items:center;justify-content:flex-start}.mkcard.rv .mkhead b{flex:1;font-size:16px}.rpc{font:800 18px "Baloo 2",sans-serif!important;color:var(--c)!important}
+.rvact{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ra{display:flex;align-items:center;gap:6px;text-align:left;border:2px solid #ecd9a8;background:#f7f1e3;border-radius:12px;padding:6px;cursor:pointer;min-height:54px;font-family:"Baloo 2",sans-serif;color:#8a7a60}
+.ra .ic{width:30px;height:30px}.ra b{display:block;font-size:13px;line-height:1.1}.ra small{font-size:11px;line-height:1.1;display:block}
+.ra.ok{background:#fff;color:#3b2310;border-color:#5cbf4a;box-shadow:0 2px 0 #2f8a2a}.ra:disabled{opacity:.6}
+
+.rtabs{margin-top:8px}.rtabs button{flex:1;padding:4px 6px}#emp .xclose{align-self:flex-end;margin:-4px -2px -40px 0;float:none}.rtabs button .ci{width:20px;height:20px;margin-right:4px;vertical-align:-5px}
+.days span{display:flex;flex-direction:column;align-items:center;gap:2px}.days span .ci{width:22px;height:22px;margin:0}
+.gi{width:26px;height:26px;vertical-align:-7px;margin-right:6px}
+#gp .box{max-width:560px}
+
+.intro{display:flex;gap:10px;align-items:flex-start;background:#fff3c4;border:2px solid #f5c400;border-radius:14px;padding:10px;margin:8px 0;text-align:left;animation:introIn .3s ease-out}
+.intro b{font-size:16px}.intro p{margin:2px 0 0;font-size:14px;line-height:1.3;color:#5a3a1e}.intro button{flex:none;align-self:center;border:0;border-radius:12px;background:#3f8f3a;color:#fff;font:800 14px "Baloo 2",sans-serif;min-height:40px;padding:0 12px;cursor:pointer}
+@keyframes introIn{from{opacity:0;transform:translateY(-6px)}}
 #hubBtn{pointer-events:auto;position:relative;background:linear-gradient(#2f8fd9,#1d5f9e);color:#fff;border:0;border-radius:14px;padding:6px 12px;font:800 14px "Baloo 2",sans-serif;min-height:44px;box-shadow:0 3px 0 #123e68;cursor:pointer}
 #hubBtn.ping::after{content:attr(data-n);position:absolute;top:-8px;right:-8px;min-width:22px;height:22px;border-radius:11px;background:#d9481c;color:#fff;font-size:13px;line-height:22px;border:2px solid #fff}
 .hubpk .eb.red small{color:#fff3ea}
@@ -152,19 +207,37 @@ body.ontitle>:not(#title):not(#c):not(#load){visibility:hidden!important}
 .bst{color:#ffd84d;font-size:20px;letter-spacing:2px}.big2{font-size:48px}
 #bTroops{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:5;flex-wrap:wrap;justify-content:center;width:min(96vw,640px)}
 #bTroops button{border:3px solid #6b4423;background:#fffcf2;border-radius:14px;min-height:56px;min-width:92px;font:800 14px/1.1 "Baloo 2",sans-serif;color:#2b1a08;cursor:pointer;padding:4px 8px}
+#bTroops button.bt{display:flex;flex-direction:column;align-items:center;min-width:84px;padding:4px 6px}#bTroops .bt .ic{width:40px;height:40px}#bTroops .bt b{font-size:12px}
 #bTroops button small{display:block;font-size:16px;color:#d9481c}#bTroops button.on{background:#ffd84d;border-color:#d99a00;transform:translateY(-3px)}
 #bTroops button:disabled{opacity:.4}#bTroops .end{background:#d9481c;color:#fff;border-color:#8a2c0d}
-body.inbattle #zoomB{z-index:6;bottom:auto;top:max(70px,calc(env(safe-area-inset-top) + 60px))}
+
+/* ===== bottom dock ===== */
+#menu.dock{position:fixed;left:50%;top:auto!important;bottom:0;transform:translateX(-50%);display:flex;flex-direction:row;flex-wrap:nowrap;gap:2px;justify-content:space-around;width:min(100vw,580px);max-width:none;padding:5px 6px calc(5px + env(safe-area-inset-bottom));background:linear-gradient(#3d2814f5,#1f1308f5);border-radius:20px 20px 0 0;box-shadow:0 -4px 14px #0007;border-top:2px solid #f5b80066;z-index:4;pointer-events:auto}
+#menu.dock>button{all:unset;box-sizing:border-box;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;cursor:pointer;position:relative;padding:3px 0 2px;border-radius:14px;color:#ffe9b8;font:800 12px/1.1 "Baloo 2",sans-serif;min-height:56px;text-align:center;-webkit-tap-highlight-color:transparent}
+#menu.dock>button[hidden]{display:none}
+#menu.dock>button:active,#menu.dock>button.on{background:#ffffff1f}
+#menu.dock>button .ic{width:34px;height:34px;transition:transform .12s}#menu.dock>button:active .ic{transform:scale(.9)}
+.ic{display:inline-block;flex:none}.ic svg{display:block;width:100%;height:100%}
+#menu.dock em{position:absolute;top:0;left:50%;margin-left:6px;font:800 10px/16px "Baloo 2",sans-serif;font-style:normal;background:#2b1a08;color:#ffd84d;border:1px solid #f5b80088;border-radius:8px;padding:0 4px;white-space:nowrap}
+#menu.dock #gBadge{top:0;right:auto;left:50%;margin-left:8px}
+#menu.dock #hubBtn.ping::after{top:0;right:auto;left:50%;margin-left:8px;min-width:18px;height:18px;line-height:18px;font-size:11px}
+#menu.dock .glow{animation:glowp 1.2s ease-in-out infinite}
+@keyframes glowp{50%{background:#f5b80055;box-shadow:0 0 0 3px #ffd84d}}
+#hint{bottom:calc(78px + env(safe-area-inset-bottom))!important}
+#zoomB{bottom:calc(150px + env(safe-area-inset-bottom))!important}
+@media (orientation:landscape) and (max-height:520px){#menu.dock{width:min(100vw,520px);padding-top:3px}#menu.dock>button{min-height:44px;font-size:11px}#menu.dock>button .ic{width:26px;height:26px}#hint{bottom:calc(58px + env(safe-area-inset-bottom))!important}#zoomB{bottom:calc(64px + env(safe-area-inset-bottom))!important;right:8px}}
+body.inbattle #toasts{top:max(96px,calc(env(safe-area-inset-top) + 90px))!important}
+body.inbattle #zoomB{z-index:6;bottom:auto!important;top:max(70px,calc(env(safe-area-inset-top) + 60px))}
 body.inbattle #hud,body.inbattle .bar,body.inbattle #menu,body.inbattle #hint{display:none!important}
 #empBtn{pointer-events:auto;background:linear-gradient(#ffd84d,#d99a00);color:#3d2612;border:0;border-radius:14px;padding:6px 12px;font:800 14px "Baloo 2",sans-serif;min-height:44px;box-shadow:0 3px 0 #8a5a00;cursor:pointer}
 #ctP{font-size:14px;color:#fff}#ctP[hidden]{display:none}
 #emp{position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:8;padding:12px}
 #emp[hidden]{display:none}
-#emp .box{background:#fffcf2;border-radius:20px;padding:16px;max-width:460px;width:100%;max-height:92vh;display:flex;flex-direction:column}
+#emp .box{background:#fffcf2;border-radius:20px;padding:14px 12px;max-width:620px;width:100%;max-height:92vh;display:flex;flex-direction:column}
 #emp h2{margin:0;font-size:26px;line-height:1.05}
 .etabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0 8px;flex:none}
-.etabs button{flex:none;border:2px solid #6b4423;background:#fff;border-radius:12px;min-height:40px;padding:0 12px;font:800 14px "Baloo 2",sans-serif;color:#2b1a08;cursor:pointer}
-.etabs button.on{background:#f5b800;border-color:#b88a00}
+.etabs button{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;width:72px;border:2px solid #ecd9a8;background:#fff;border-radius:14px;min-height:64px;padding:6px 2px 4px;font:800 12px/1.05 "Baloo 2",sans-serif;color:#5a3a1e;cursor:pointer;box-shadow:0 2px 0 #e2c98f}.etabs button .ic{width:30px;height:30px}.etabs{scrollbar-width:none}.etabs::-webkit-scrollbar{display:none}
+.etabs button.on{background:#5a3a1e;border-color:#5a3a1e;color:#ffd84d;box-shadow:none}
 #empBody{overflow-y:auto;flex:1;min-height:0}
 #empBody p{margin:4px 0 10px;color:#7a5a33;font-size:15px}
 .erow{border:2px solid #ecd9a8;border-radius:14px;padding:10px 12px;margin-bottom:8px}
@@ -251,20 +324,20 @@ body.inbattle #hud,body.inbattle .bar,body.inbattle #menu,body.inbattle #hint{di
  <div class="pill" id="ctP" hidden></div>
  <button id="boost">2× speed · watch ad</button>
 </div>
-<nav id="menu" aria-label="Game menu"><button id="raidBtn">Raid</button><button id="mkBtn">Mandi</button><button id="hubBtn">Upgrades</button><button id="empBtn">Empire</button><button id="goalsBtn">Rewards<b id="gBadge"></b></button><button id="stockBtn">Stock 0/16</button><button id="helperBtn" hidden>Helper: all oils</button></nav>
+<nav id="menu" class="dock" aria-label="Game menu"><button id="stockBtn" data-ic="shop"><span>Shop</span><em id="stockN">0/16</em></button><button id="hubBtn" data-ic="up"><span>Upgrades</span></button><button id="mkBtn" data-ic="mandi"><span>Mandi</span></button><button id="raidBtn" data-ic="raid"><span>Raid</span></button><button id="empBtn" data-ic="empire"><span>Empire</span></button><button id="goalsBtn" data-ic="gift"><span>Rewards</span><b id="gBadge"></b></button><button id="helperBtn" hidden>Helper</button></nav>
 <div id="toasts" aria-live="polite"></div>
-<div id="raidP" class="modal2" hidden><div class="box"><h2>Raid rival mills</h2><p class="sub2">Train an army, find a rival mill and loot their coins and crops. Win stars and trophies to climb the leagues.</p><div id="raidBody"></div><button class="closeB" id="raidDone">Close</button></div></div>
-<div id="mkW" class="modal2" hidden><div class="box"><h2>Mandi price war</h2><p class="sub2">Push each rival under his line and hold him there for 20 seconds. He quits. Clear them all to win the town.</p><div id="mkBody"></div><button class="closeB" id="mkDone">Close</button></div></div>
-<div id="hub" class="modal2" hidden><div class="box"><h2>Upgrades</h2><div id="hubBody"></div><button class="closeB" id="hubDone">Close</button></div></div>
+<div id="raidP" class="modal2 big" hidden><div class="box"><button class="xclose" aria-label="Close" onclick="document.getElementById('raidDone').click()">×</button><h2>Raid rival mills</h2><div id="raidBody"></div><button class="closeB" id="raidDone">Close</button></div></div>
+<div id="mkW" class="modal2 big" hidden><div class="box"><button class="xclose" aria-label="Close" onclick="document.getElementById('mkDone').click()">×</button><h2>Mandi price war</h2><p class="hsub" style="text-align:center">Push each rival under his line and hold him there 20s. He quits. Clear them all to win the town.</p><div id="mkBody"></div><button class="closeB" id="mkDone">Close</button></div></div>
+<div id="hub" class="modal2 big" hidden><div class="box"><button class="xclose" aria-label="Close" onclick="document.getElementById('hubDone').click()">×</button><h2>Upgrades</h2><div id="hubBody"></div><button class="closeB" id="hubDone">Close</button></div></div>
 <div id="offW" class="modal2" hidden><div class="box" id="offBox"></div></div>
 <div id="labW" class="modal2" hidden><div class="box" id="labBox"></div></div>
 <div id="bui" hidden><div id="bTop"></div><div id="bTroops"></div></div>
 <div id="bResW" class="modal2" hidden><div class="box" id="bRes"></div></div>
 <div id="zoomB"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
-<div id="emp" hidden><div class="box"><h2>Your empire</h2><div class="etabs" id="etabs"></div><div id="empBody"></div><button id="empDone">Close</button></div></div>
-<div id="gp" hidden><div class="box"><h2>Daily rewards</h2><div id="gLogin"></div>
-<div class="erow2"><h3 style="margin:0 0 6px">Lucky wheel</h3><div class="wheelbox"><div id="wheel"></div><i class="ptr"></i></div><button id="spin" class="eb2"></button><p id="wMsg" class="wmsg"></p></div>
-<h3 style="margin:12px 0 0;font-size:20px">Daily goals</h3><p class="sub" id="gSub"></p><div id="gList"></div><div id="gChest"></div><button id="gpDone">Close</button></div></div>
+<div id="emp" hidden><div class="box"><button class="xclose" aria-label="Close" onclick="document.getElementById('empDone').click()">×</button><h2>Your empire</h2><div class="etabs" id="etabs"></div><div id="empBody"></div><button id="empDone">Close</button></div></div>
+<div id="gp" hidden><div class="box"><button class="xclose" aria-label="Close" onclick="document.getElementById('gpDone').click()">×</button><h2>Daily rewards</h2><div class="htabs rtabs" id="rTabs"></div><div class="rsec2" data-rs="login"><div id="gLogin"></div></div>
+<div class="rsec2" data-rs="wheel"><div class="erow2"><h3 style="margin:0 0 6px">Lucky wheel</h3><div class="wheelbox"><div id="wheel"></div><i class="ptr"></i></div><button id="spin" class="eb2"></button><p id="wMsg" class="wmsg"></p></div></div>
+<div class="rsec2" data-rs="goals"><p class="sub" id="gSub"></p><div id="gList"></div><div id="gChest"></div></div><button id="gpDone">Close</button></div></div>
 <div id="title"><div class="tcard"><div class="logo"><svg class="crest" viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="cg" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#4a8f2a"/><stop offset="1" stop-color="#1f4d12"/></radialGradient><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#e39a00"/></linearGradient></defs>
 <circle cx="100" cy="100" r="92" fill="#6b3a12"/><circle cx="100" cy="100" r="84" fill="url(#cg)" stroke="#ffcf3a" stroke-width="6"/>
 <g fill="#ffd84d" stroke="#8a5a00" stroke-width="2"><g transform="translate(46 120) rotate(-28)"><path d="M0 0v-70" stroke="#3f7a22" stroke-width="5"/><circle cx="-8" cy="-60" r="7"/><circle cx="8" cy="-52" r="7"/><circle cx="-8" cy="-42" r="7"/><circle cx="8" cy="-34" r="7"/><circle cx="0" cy="-72" r="7"/></g>
@@ -441,8 +514,63 @@ function banner(t,good,dur=3){const now=Date.now();if(t===lastToast&&now-lastToa
  const box=$('toasts'),e=document.createElement('div');e.className='toast'+(good?' good':'');e.textContent=t;box.append(e);
  while(box.children.length>3)box.firstChild.remove();
  setTimeout(()=>{e.classList.add('out');setTimeout(()=>e.remove(),400)},Math.min(dur,4)*1000)}
-function layoutHUD(){const bb=$('bar').getBoundingClientRect(),m=$('menu'),land=innerWidth>innerHeight;m.style.top=bb.bottom+6+'px';
- const mb=m.getBoundingClientRect();$('toasts').style.top=(land?bb.bottom:mb.bottom)+8+'px'}
+// ===== ICONS (original flat SVGs, 48×48) =====
+const SV=(b,bg)=>`<svg viewBox="0 0 48 48" aria-hidden="true">${bg?`<circle cx="24" cy="24" r="22" fill="${bg}"/>`:''}${b}</svg>`;
+const ICO={
+ up:SV('<path d="M24 7 40 23H31V39H17V23H8Z" fill="#7cdc5a" stroke="#1f5d12" stroke-width="3" stroke-linejoin="round"/><path d="M20 27h8M20 33h8" stroke="#1f5d12" stroke-width="3" stroke-linecap="round"/>'),
+ raid:SV('<path d="M10 8l20 20-3 3L7 11zM38 8 18 28l3 3 20-20z" fill="#dfe6ee" stroke="#2b3a4a" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 30l4 4-6 6-4-4zM34 30l-4 4 6 6 4-4z" fill="#b5651d" stroke="#4a2a0a" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 27l9 9M36 27l-9 9" stroke="#f5b800" stroke-width="4" stroke-linecap="round"/>'),
+ mandi:SV('<path d="M6 18 10 8h28l4 10z" fill="#ff6a3d" stroke="#7a1f05" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 8l-2 10M24 8v10M34 8l2 10" stroke="#fff" stroke-width="3"/><rect x="9" y="18" width="30" height="22" rx="2" fill="#f2d49b" stroke="#6b4423" stroke-width="2.5"/><rect x="14" y="24" width="7" height="12" rx="2" fill="#ffd84d" stroke="#8a5a00" stroke-width="2"/><rect x="27" y="24" width="7" height="12" rx="2" fill="#7cdc5a" stroke="#1f5d12" stroke-width="2"/>'),
+ empire:SV('<path d="M7 36 9 15l8 8 7-12 7 12 8-8 2 21z" fill="#ffd84d" stroke="#7a4300" stroke-width="3" stroke-linejoin="round"/><rect x="7" y="35" width="34" height="6" rx="2" fill="#e09a00" stroke="#7a4300" stroke-width="2.5"/><circle cx="24" cy="28" r="3.5" fill="#d9481c"/><circle cx="15" cy="30" r="2.5" fill="#2a6fdb"/><circle cx="33" cy="30" r="2.5" fill="#3f8f3a"/>'),
+ gift:SV('<rect x="8" y="20" width="32" height="20" rx="3" fill="#d9481c" stroke="#6e1a08" stroke-width="2.5"/><rect x="6" y="14" width="36" height="8" rx="2" fill="#ff6a3d" stroke="#6e1a08" stroke-width="2.5"/><path d="M24 14v26" stroke="#ffd84d" stroke-width="5"/><path d="M24 14c-3-7-12-8-10-2 1 3 7 2 10 2zM24 14c3-7 12-8 10-2-1 3-7 2-10 2z" fill="#ffd84d" stroke="#8a5a00" stroke-width="2"/>'),
+ shop:SV('<rect x="7" y="9" width="34" height="32" rx="3" fill="#a8723f" stroke="#4a2a0a" stroke-width="2.5"/><path d="M7 25h34" stroke="#4a2a0a" stroke-width="2.5"/><g stroke="#7a4300" stroke-width="1.5"><rect x="11" y="12" width="6" height="11" rx="2" fill="#ffd84d"/><rect x="21" y="12" width="6" height="11" rx="2" fill="#f4a261"/><rect x="31" y="12" width="6" height="11" rx="2" fill="#ffd84d"/><rect x="11" y="28" width="6" height="11" rx="2" fill="#e9c46a"/><rect x="21" y="28" width="6" height="11" rx="2" fill="#ffd84d"/></g>'),
+ store:SV('<path d="M6 20 9 9h30l3 11z" fill="#ff6a3d" stroke="#7a1f05" stroke-width="2.5" stroke-linejoin="round"/><rect x="9" y="20" width="30" height="20" fill="#f2d49b" stroke="#6b4423" stroke-width="2.5"/><rect x="20" y="27" width="8" height="13" fill="#8a5a2b"/><path d="M33 8v-4M33 4l5 2" stroke="#3f8f3a" stroke-width="2.5"/>'),
+ depot:SV('<path d="M5 20 24 8l19 12v20H5z" fill="#9aa7b4" stroke="#2b3a4a" stroke-width="2.5" stroke-linejoin="round"/><rect x="13" y="24" width="22" height="16" fill="#6b4423" stroke="#3b2310" stroke-width="2"/><path d="M13 29h22M13 34h22" stroke="#3b2310" stroke-width="2"/>'),
+ helper:SV('<circle cx="24" cy="14" r="7" fill="#f2c89b" stroke="#6b4423" stroke-width="2.5"/><path d="M17 11h14l-2-4H19z" fill="#2a6fdb"/><path d="M11 41c0-10 6-17 13-17s13 7 13 17z" fill="#2a6fdb" stroke="#123e68" stroke-width="2.5"/><rect x="28" y="28" width="7" height="11" rx="2" fill="#ffd84d" stroke="#8a5a00" stroke-width="2"/>'),
+ speed:SV('<path d="M12 30c0-6 6-12 12-13l8-8 4 4-6 8c4 3 6 7 6 11 0 4-3 6-6 6H18c-4 0-6-4-6-8z" fill="#ff6a3d" stroke="#7a1f05" stroke-width="2.5" stroke-linejoin="round"/><path d="M4 24h8M2 31h9M5 38h8" stroke="#2b3a4a" stroke-width="3" stroke-linecap="round"/>'),
+ cash:SV('<rect x="5" y="14" width="38" height="22" rx="3" fill="#7cdc5a" stroke="#1f5d12" stroke-width="2.5"/><circle cx="24" cy="25" r="6" fill="#ffd84d" stroke="#8a5a00" stroke-width="2"/><path d="M24 21v8M22 23h4" stroke="#8a5a00" stroke-width="2"/>'),
+ cold:SV('<g stroke="#2a6fdb" stroke-width="3.5" stroke-linecap="round"><path d="M24 6v36M8 15l32 18M8 33l32-18"/><path d="M19 9l5 5 5-5M19 39l5-5 5 5"/></g>',null),
+ bag:SV('<path d="M13 16h22l3 24H10z" fill="#b5651d" stroke="#4a2a0a" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 16c0-7 12-7 12 0" fill="none" stroke="#4a2a0a" stroke-width="3"/><circle cx="24" cy="28" r="4" fill="#ffd84d"/>'),
+ scooter:SV('<circle cx="12" cy="35" r="6" fill="#2b3a4a"/><circle cx="36" cy="35" r="6" fill="#2b3a4a"/><path d="M12 35h18l6-18h-6M30 17h-4" fill="none" stroke="#d9481c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 28h14v7H12z" fill="#d9481c"/>'),
+ megaphone:SV('<path d="M8 20h8l18-10v28L16 28H8z" fill="#ffd84d" stroke="#7a4300" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 28l3 10h6l-3-10" fill="#e09a00" stroke="#7a4300" stroke-width="2.5"/><path d="M38 18c3 3 3 9 0 12" stroke="#d9481c" stroke-width="3" fill="none" stroke-linecap="round"/>'),
+ manager:SV('<rect x="10" y="8" width="28" height="34" rx="3" fill="#f2d49b" stroke="#6b4423" stroke-width="2.5"/><rect x="18" y="5" width="12" height="7" rx="2" fill="#6b4423"/><path d="M15 20l3 3 5-6M15 30l3 3 5-6" stroke="#3f8f3a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M27 21h7M27 31h7" stroke="#6b4423" stroke-width="3" stroke-linecap="round"/>'),
+ plots:SV('<rect x="6" y="28" width="36" height="12" rx="3" fill="#8a5a2b" stroke="#4a2a0a" stroke-width="2.5"/><path d="M15 28c0-8 0-12-4-15M15 22c3-3 7-3 8-1-2 3-5 3-8 1zM33 28c0-9 0-13 4-16M33 21c-3-3-7-3-8-1 2 3 5 3 8 1z" fill="#7cdc5a" stroke="#1f5d12" stroke-width="2.5" stroke-linejoin="round"/>'),
+ press:SV('<circle cx="24" cy="24" r="12" fill="#9aa7b4" stroke="#2b3a4a" stroke-width="3"/><g fill="#9aa7b4" stroke="#2b3a4a" stroke-width="2.5"><rect x="21" y="5" width="6" height="7" rx="1"/><rect x="21" y="36" width="6" height="7" rx="1"/><rect x="5" y="21" width="7" height="6" rx="1"/><rect x="36" y="21" width="7" height="6" rx="1"/></g><path d="M24 17s-5 6-5 9a5 5 0 0010 0c0-3-5-9-5-9z" fill="#ffd84d" stroke="#8a5a00" stroke-width="2"/>'),
+ cart:SV('<rect x="8" y="16" width="26" height="14" rx="2" fill="#b5651d" stroke="#4a2a0a" stroke-width="2.5"/><circle cx="15" cy="35" r="6" fill="#ffd84d" stroke="#4a2a0a" stroke-width="2.5"/><circle cx="30" cy="35" r="6" fill="#ffd84d" stroke="#4a2a0a" stroke-width="2.5"/><path d="M34 22h8" stroke="#4a2a0a" stroke-width="3" stroke-linecap="round"/><g fill="#e9c46a" stroke="#8a5a00" stroke-width="1.5"><rect x="12" y="10" width="6" height="7" rx="2"/><rect x="20" y="10" width="6" height="7" rx="2"/></g>'),
+ fert:SV('<path d="M13 12h22l3 28H10z" fill="#e9d6a8" stroke="#6b4423" stroke-width="2.5" stroke-linejoin="round"/><path d="M13 12l4-4h14l4 4" fill="#c9a96a" stroke="#6b4423" stroke-width="2.5"/><path d="M24 22c-5 2-7 7-5 12 6-1 8-6 5-12zM24 22c5 2 7 7 5 12-6-1-8-6-5-12z" fill="#7cdc5a" stroke="#1f5d12" stroke-width="2"/>'),
+ irr:SV('<path d="M24 6s-12 15-12 23a12 12 0 0024 0C36 21 24 6 24 6z" fill="#5bb8ff" stroke="#123e68" stroke-width="3"/><path d="M18 30a6 6 0 006 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>'),
+ fhire:SV('<circle cx="20" cy="15" r="7" fill="#f2c89b" stroke="#6b4423" stroke-width="2.5"/><path d="M11 12h18l-3-4H14z" fill="#ffd84d"/><path d="M7 41c0-10 6-17 13-17s13 7 13 17z" fill="#3f8f3a" stroke="#1f5d12" stroke-width="2.5"/><circle cx="36" cy="32" r="9" fill="#ffd84d" stroke="#8a5a00" stroke-width="2.5"/><path d="M36 27v10M31 32h10" stroke="#8a5a00" stroke-width="3" stroke-linecap="round"/>'),
+ fcap:SV('<path d="M8 20h32l-4 20H12z" fill="#c9a96a" stroke="#6b4423" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 27h28M12 33h24M18 20l2 20M30 20l-2 20" stroke="#6b4423" stroke-width="2"/><path d="M15 20c0-9 18-9 18 0" fill="none" stroke="#6b4423" stroke-width="3"/><g fill="#ffd84d" stroke="#8a5a00" stroke-width="1.5"><circle cx="18" cy="17" r="3"/><circle cx="24" cy="15" r="3"/><circle cx="30" cy="17" r="3"/></g>'),
+ brand:SV('<path d="M24 5l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffd84d" stroke="#8a5a00" stroke-width="2.5" stroke-linejoin="round"/>'),
+ flood:SV('<path d="M4 30c5-5 9-5 14 0s9 5 14 0 9-5 12 0v10H4z" fill="#5bb8ff" stroke="#123e68" stroke-width="2.5"/><g stroke="#7a4300" stroke-width="2"><rect x="10" y="8" width="7" height="16" rx="2" fill="#ffd84d"/><rect x="21" y="5" width="7" height="19" rx="2" fill="#ffd84d"/><rect x="32" y="10" width="7" height="14" rx="2" fill="#ffd84d"/></g>'),
+ buyout:SV('<circle cx="18" cy="20" r="10" fill="#ffd84d" stroke="#8a5a00" stroke-width="2.5"/><circle cx="30" cy="28" r="10" fill="#ffe680" stroke="#8a5a00" stroke-width="2.5"/><path d="M30 23v10M27 26h6" stroke="#8a5a00" stroke-width="2.5"/>'),
+ poach:SV('<circle cx="18" cy="15" r="7" fill="#f2c89b" stroke="#6b4423" stroke-width="2.5"/><path d="M5 41c0-10 6-17 13-17s13 7 13 17z" fill="#8e44ad" stroke="#4a1a5e" stroke-width="2.5"/><path d="M32 22h12M38 16l6 6-6 6" stroke="#3f8f3a" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
+ t_farmer:SV('<circle cx="24" cy="24" r="22" fill="#fbe7b0"/><circle cx="22" cy="17" r="6" fill="#f2c89b" stroke="#6b4423" stroke-width="2"/><path d="M15 14h14l-2-4H17z" fill="#d9481c"/><path d="M12 42c0-9 4-15 10-15s10 6 10 15z" fill="#e9c46a" stroke="#8a5a00" stroke-width="2"/><path d="M34 8l-6 32" stroke="#6b4423" stroke-width="4" stroke-linecap="round"/>'),
+ t_sling:SV('<circle cx="24" cy="24" r="22" fill="#cdeee9"/><path d="M24 40V26M24 26l-8-12M24 26l8-12" stroke="#6b4423" stroke-width="4" stroke-linecap="round"/><path d="M16 14c4 6 12 6 16 0" stroke="#d9481c" stroke-width="2.5" fill="none"/><circle cx="24" cy="18" r="3.5" fill="#2b3a4a"/>'),
+ t_cart:SV('<circle cx="24" cy="24" r="22" fill="#f6dcc0"/><rect x="18" y="16" width="20" height="11" rx="2" fill="#b5651d" stroke="#4a2a0a" stroke-width="2"/><circle cx="28" cy="32" r="6" fill="#ffd84d" stroke="#4a2a0a" stroke-width="2"/><path d="M8 22c0-5 4-7 8-6l2 9H9z" fill="#e8e1d6" stroke="#6b5a40" stroke-width="2"/><path d="M8 16l-2-4M14 15l2-4" stroke="#6b5a40" stroke-width="2.5" stroke-linecap="round"/><path d="M10 25v8M15 25v8" stroke="#6b5a40" stroke-width="3"/>'),
+ barracks:SV('<path d="M4 38 24 8l20 30z" fill="#c9a96a" stroke="#6b4423" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 8v30M18 38l6-12 6 12" fill="#6b4423" stroke="#6b4423" stroke-width="2"/><path d="M24 8V3l7 3-7 3" fill="#d9481c" stroke="#7a1f05" stroke-width="1.5"/>'),
+ anvil:SV('<path d="M8 18h28c0 5 4 8 8 8-4 2-8 3-12 3l-2 5h6v5H12v-5h6l-2-5c-5 0-8-4-8-11z" fill="#5c6b7a" stroke="#1f2a35" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 6l8 8" stroke="#b5651d" stroke-width="5" stroke-linecap="round"/><rect x="24" y="4" width="10" height="7" rx="1" transform="rotate(45 29 7.5)" fill="#9aa7b4" stroke="#1f2a35" stroke-width="2"/>'),
+ scout:SV('<circle cx="20" cy="20" r="11" fill="#cdeee9" stroke="#2b3a4a" stroke-width="4"/><path d="M28 28l12 12" stroke="#2b3a4a" stroke-width="6" stroke-linecap="round"/><path d="M14 18a6 6 0 016-6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>'),
+ trophy:SV('<path d="M14 8h20v10a10 10 0 01-20 0z" fill="#ffd84d" stroke="#8a5a00" stroke-width="2.5"/><path d="M14 11H7c0 7 4 10 8 10M34 11h7c0 7-4 10-8 10" fill="none" stroke="#8a5a00" stroke-width="2.5"/><path d="M21 28h6v6h-6z" fill="#e09a00"/><rect x="14" y="34" width="20" height="7" rx="2" fill="#6b4423"/>'),
+ coin:SV('<circle cx="24" cy="24" r="17" fill="#ffd84d" stroke="#8a5a00" stroke-width="3"/><circle cx="24" cy="24" r="11" fill="none" stroke="#e09a00" stroke-width="2.5"/><path d="M24 17v14" stroke="#8a5a00" stroke-width="3"/>'),
+ sack:SV('<path d="M14 14c-6 6-8 16-5 22 3 5 27 5 30 0 3-6 1-16-5-22z" fill="#e9d6a8" stroke="#6b4423" stroke-width="2.5"/><path d="M14 14l4-6h12l4 6" fill="#c9a96a" stroke="#6b4423" stroke-width="2.5" stroke-linejoin="round"/><path d="M17 14h14" stroke="#6b4423" stroke-width="3"/>'),
+ save:SV('<path d="M8 8h26l6 6v26H8z" fill="#2a6fdb" stroke="#123e68" stroke-width="2.5" stroke-linejoin="round"/><rect x="14" y="8" width="16" height="10" fill="#cfe3ff"/><rect x="13" y="26" width="22" height="14" rx="1" fill="#fff"/>'),
+ ads:SV('<rect x="8" y="5" width="24" height="38" rx="4" fill="#2b3a4a"/><rect x="11" y="10" width="18" height="27" rx="1" fill="#ff6a3d"/><path d="M17 18l9 5-9 5z" fill="#fff"/><path d="M36 14c3 2 3 6 0 8M39 10c6 4 6 12 0 16" stroke="#d9481c" stroke-width="2.5" fill="none" stroke-linecap="round"/>'),
+ bottle:SV('<path d="M20 4h8v7l4 6v23a3 3 0 01-3 3H19a3 3 0 01-3-3V17l4-6z" fill="#ffd84d" stroke="#7a4300" stroke-width="2.5" stroke-linejoin="round"/><rect x="16" y="22" width="16" height="10" fill="#d9481c"/><rect x="19" y="2" width="10" height="5" rx="1" fill="#6b4423"/>'),
+ shield:SV('<path d="M24 5l16 6v12c0 10-7 17-16 20C15 40 8 33 8 23V11z" fill="#2a6fdb" stroke="#123e68" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 12v26" stroke="#fff" stroke-width="3"/><path d="M14 20h20" stroke="#fff" stroke-width="3"/>'),
+ ship:SV('<path d="M4 30h40l-6 10H10z" fill="#2a6fdb" stroke="#123e68" stroke-width="2.5" stroke-linejoin="round"/><g stroke="#4a2a0a" stroke-width="2"><rect x="10" y="20" width="9" height="10" fill="#d9481c"/><rect x="20" y="16" width="9" height="14" fill="#3f8f3a"/><rect x="30" y="22" width="9" height="8" fill="#ffd84d"/></g>'),
+ decor:SV('<circle cx="24" cy="24" r="6" fill="#ffd84d" stroke="#8a5a00" stroke-width="2"/><g fill="#ff6a3d" stroke="#7a1f05" stroke-width="2"><ellipse cx="24" cy="10" rx="5" ry="7"/><ellipse cx="24" cy="38" rx="5" ry="7"/><ellipse cx="10" cy="24" rx="7" ry="5"/><ellipse cx="38" cy="24" rx="7" ry="5"/></g>'),
+ rebirth:SV('<path d="M24 40c-8 0-14-6-14-14 0-6 4-11 9-13" fill="none" stroke="#3f8f3a" stroke-width="4" stroke-linecap="round"/><path d="M15 9l5 4-5 4" fill="none" stroke="#3f8f3a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 8c-2 6-1 12 4 16 5-4 6-10 4-16-3 3-5 3-8 0z" fill="#ffd84d" stroke="#8a5a00" stroke-width="2"/><path d="M34 24v16" stroke="#3f8f3a" stroke-width="3"/>'),
+ branch:SV('<path d="M4 40V24l8-6 8 6v16zM28 40V18l8-8 8 8v22z" fill="#f2d49b" stroke="#6b4423" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 32h8" stroke="#d9481c" stroke-width="3" stroke-dasharray="3 2"/><rect x="9" y="30" width="6" height="10" fill="#8a5a2b"/><rect x="33" y="28" width="6" height="12" fill="#8a5a2b"/>'),
+ truck:SV('<rect x="4" y="14" width="24" height="18" rx="2" fill="#ffd84d" stroke="#7a4300" stroke-width="2.5"/><path d="M28 20h8l6 7v5H28z" fill="#d9481c" stroke="#6e1a08" stroke-width="2.5" stroke-linejoin="round"/><circle cx="13" cy="35" r="5" fill="#2b3a4a"/><circle cx="35" cy="35" r="5" fill="#2b3a4a"/>'),
+ wheel:SV('<circle cx="24" cy="24" r="18" fill="#ffd84d" stroke="#7a4300" stroke-width="3"/><path d="M24 6v36M6 24h36M11 11l26 26M37 11 11 37" stroke="#d9481c" stroke-width="3"/><circle cx="24" cy="24" r="5" fill="#fff" stroke="#7a4300" stroke-width="2.5"/>'),
+ goals:SV('<circle cx="24" cy="24" r="18" fill="#fff" stroke="#d9481c" stroke-width="4"/><circle cx="24" cy="24" r="11" fill="#fff" stroke="#d9481c" stroke-width="4"/><circle cx="24" cy="24" r="4" fill="#d9481c"/><path d="M24 24l14-14M33 8h6v6" stroke="#2b3a4a" stroke-width="3" fill="none" stroke-linecap="round"/>'),
+ cal:SV('<rect x="6" y="10" width="36" height="32" rx="4" fill="#fff" stroke="#6b4423" stroke-width="2.5"/><rect x="6" y="10" width="36" height="9" rx="3" fill="#d9481c"/><path d="M15 6v8M33 6v8" stroke="#6b4423" stroke-width="3" stroke-linecap="round"/><path d="M16 30l5 5 10-11" stroke="#3f8f3a" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
+ rats:SV('<ellipse cx="24" cy="28" rx="13" ry="9" fill="#8d8d8d" stroke="#3a3a3a" stroke-width="2.5"/><circle cx="35" cy="22" r="5" fill="#8d8d8d" stroke="#3a3a3a" stroke-width="2.5"/><circle cx="37" cy="21" r="1.5" fill="#000"/><path d="M11 30c-6 0-6 8 0 8" fill="none" stroke="#e8a0a0" stroke-width="2.5"/>'),
+};
+const ic=(k,cls='')=>`<i class="ic ${cls}">${ICO[k]||ICO.up}</i>`;
+
+document.querySelectorAll('[data-ic]').forEach(b=>b.insertAdjacentHTML('afterbegin',ic(b.dataset.ic)));
+function layoutHUD(){const bb=$('bar').getBoundingClientRect();$('toasts').style.top=bb.bottom+8+'px'}
 addEventListener('resize',layoutHUD);setInterval(layoutHUD,700);
 let shake=0;
 const pulses=[];
@@ -598,7 +726,7 @@ function apply(d){const L=lines[d.line];
  if(d.kind==='press')L.speed=.55;
  if(d.kind==='bag')S.cap+=6;
  if(d.kind==='farmer'){spawnFarmer(d.line,0);for(let k=1;k<=LV(d.line,'fhire');k++)spawnFarmer(d.line,k)}
- if(d.kind==='seller'){$('helperBtn').hidden=false;spawnHelper()}
+ if(d.kind==='seller'){spawnHelper()}
 }
 function buy(d){S.bought.push(d.id);apply(d);if(d.kind==='line')planFor(d.line);helperText();fly(d.x,1,d.z,'Unlocked!');burst(d.x,.5,d.z,0xffd84d,24,6);SFX.buy();if(S.tut<6)S.tut=6}
 // raids
@@ -681,7 +809,7 @@ function helperJob(Pn){if(Pn.items.length>=hcap())return null;const free=hcap()-
   if(inD>0)return {o:nd.o,n:Math.min(nd.n,inD,free),src:'d',urgent:nd.urgent}}
  return null}
 function helperText(){ensurePlan();const on=lines.filter(l=>l.on).map(l=>l.i);const act=S.plan.filter(e=>on.includes(e.o)&&e.carry>0);
- $('helperBtn').textContent='Helper'+(act.length?'':' · off')}
+ }
 function drawHelper(){lines.filter(l=>l.on).forEach(l=>planFor(l.i));
  const rows=S.plan.filter(e=>lines[e.o].on),tot=rows.reduce((s,e)=>s+e.carry,0);
  $('hpChips').innerHTML=`
@@ -852,12 +980,12 @@ function drawEmp(force){if($('emp').hidden||(empDown&&!force))return;let h='';co
   <div class="ebtns"><button class="eb red" data-a="r:go" ${g<1?'disabled':''}><b>${g<1?'Earn 100K this run to rebirth':'Rebirth now'}</b><small>${g<1?'':'Your mill resets. This cannot be undone'}</small></button></div></div>`}
  if(ETAB==='save')h+=GFXUI();setHTML('empBody',h);
  if(ETAB==='save'){const sh=$('pnShow');if(sh)sh.textContent=USER||''}
- const t=ETABS.map(([k,n])=>`<button class="${k===ETAB?'on':''}" data-t="${k}">${n}</button>`).join('');setHTML('etabs',t)}
+ const EIC={save:'save',depot:'depot',branch:'branch',ads:'ads',farms:'plots',bottles:'bottle',defence:'shield',export:'ship',decor:'decor',trophies:'trophy',rebirth:'rebirth'};const t=ETABS.map(([k,n])=>`<button class="${k===ETAB?'on':''}" data-t="${k}">${ic(EIC[k]||'empire')}<span>${n}</span></button>`).join('');setHTML('etabs',t)}
 $('empBtn').addEventListener('click',()=>{$('emp').hidden=false;drawEmp()});
 $('offBox').addEventListener('click',e=>{if(!OFF)return;const give=m=>{const v=OFF.amt*m;S.coins+=v;S.runEarned+=v;S.life+=v;SFX.buy();burst(P.g.position.x,2,P.g.position.z,0xffd84d,30,6);banner(`Collected ${fmt(v)} coins!`,true,3);OFF=null;$('offW').hidden=true};
  if(e.target.id==='offC')give(1);if(e.target.id==='offA')showRewardedAd().then(ok=>{if(ok)give(2)})});
-$('hubBtn').addEventListener('click',()=>{$('hub').hidden=false;drawHub(true)});$('hubDone').addEventListener('click',()=>{$('hub').hidden=true});
-$('hubBody').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b||b.disabled)return;hubAct(b.dataset.h)});
+$('hubBtn').addEventListener('click',()=>{$('hub').hidden=false;HTAB=hubPicks(hubItems()).some(p=>p.p>1)?'fix':(HTAB==='fix'?'shop':HTAB);drawHub(true)});$('hubDone').addEventListener('click',()=>{$('hub').hidden=true});
+$('hubBody').addEventListener('click',e=>{const t=e.target.closest('[data-ht]');if(t){HTAB=t.dataset.ht;drawHub(true);return}const b=e.target.closest('[data-h]');if(!b||b.disabled)return;hubAct(b.dataset.h)});
 setInterval(()=>{if(!$('hub').hidden)drawHub();const n=(()=>{try{return hubPicks(hubItems()).filter(p=>p.c>0&&S.coins>=p.c&&p.p>1).length}catch(e){return 0}})();const hb=$('hubBtn');hb.dataset.n=n||'';hb.classList.toggle('ping',n>0)},1000);
 $('mkBtn').addEventListener('click',()=>{$('mkW').hidden=false;drawMandi(true)});$('mkDone').addEventListener('click',()=>{$('mkW').hidden=true});
 $('mkBody').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||b.disabled)return;mkClick(b.dataset.m)});
@@ -910,42 +1038,49 @@ function empAct(da,b){const [t,a,k]=da.split(':');const pay=c=>{if(S.coins<c)ret
  if(t==='r'){if(Date.now()-rebArm<4000)rebirth();else{rebArm=Date.now();if(b)b.querySelector('b').textContent='Tap again to confirm rebirth'}return}
  drawEmp(true)}
 $('empBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;empAct(b.dataset.a,b)});
-// ===== UPGRADES HUB: one place to plan spending =====
-let hubUi=0,hubKey='';
+// ===== UPGRADES HUB (icon cards) =====
+let hubKey='',HTAB='fix';
 const ipm=()=>Math.max(0,(S.ips||0)*60);
-const eta=c=>{const need=c-S.coins;if(need<=0)return '';const r=ipm();if(r<1)return 'keep selling';const m=need/r;return m<1?'ready in <1 min':m<60?`ready in ~${Math.ceil(m)} min`:`ready in ~${(m/60).toFixed(1)} h`};
+const eta=c=>{const need=c-S.coins;if(need<=0)return '';const r=ipm();if(r<1)return 'keep selling';const m=need/r;return m<1?'in <1 min':m<60?`in ~${Math.ceil(m)} min`:`in ~${(m/60).toFixed(1)} h`};
+const UIC={adv:'megaphone',cashier:'cash',helpers:'helper',hspeed:'speed',press:'press',fert:'fert',irr:'irr',cart:'cart',fhire:'fhire',fspd:'speed',fcap:'fcap'};
 function hubItems(){const it=[],on=lines.filter(l=>l.on);
- if(shopCap()<1000&&S.tut>=6)it.push({g:'Shop & depot',a:'xs',t:`Bigger shop · ${shopCap()} → ${shopCap(S.shopLvl+1)}`,w:'Holds more bottles on the shelf',c:expCost()-EXP.paid});
- if(depCap()<5000)it.push({g:'Shop & depot',a:'dx',t:`Bigger depot · ${depCap()} → ${depCap((S.depLvl||0)+1)}`,w:'More room for carts to unload',c:depCost()});
- UPS.forEach(u=>{const lv=S.up[u.id]||0;if(S.tut>=6&&lv<u.max&&u.req())it.push({g:'Shop & depot',a:'u:'+u.id,t:`${u.name} · Lv ${lv} → ${lv+1}`,w:u.what,c:u.cost(lv)-(u.paid||0)})});
- if(S.mgr<MGR.length)it.push({g:'Shop & depot',a:'m:'+S.mgr,t:MGR[S.mgr].n,w:MGR[S.mgr].w,c:mgrCost(S.mgr)});
+ if(shopCap()<1000&&S.tut>=6)it.push({g:'shop',a:'xs',ic:'store',t:'Bigger shop',lv:S.shopLvl,w:`Shelf ${shopCap()} → ${shopCap(S.shopLvl+1)} bottles`,c:expCost()-EXP.paid});
+ if(depCap()<5000)it.push({g:'shop',a:'dx',ic:'depot',t:'Bigger depot',lv:S.depLvl||0,w:`Holds ${depCap()} → ${depCap((S.depLvl||0)+1)} bottles`,c:depCost()});
+ UPS.forEach(u=>{const lv=S.up[u.id]||0;if(S.tut>=6&&lv<u.max&&u.req())it.push({g:'shop',a:'u:'+u.id,ic:UIC[u.id]||'up',t:u.name,lv,w:u.what,c:u.cost(lv)-(u.paid||0)})});
+ if(S.mgr<MGR.length)it.push({g:'shop',a:'m:'+S.mgr,ic:'manager',t:'Depot manager',lv:S.mgr,w:MGR[S.mgr].n,c:mgrCost(S.mgr)});
  on.forEach(L=>FLV.forEach(f=>{const l=LV(L.i,f.k);if(f.k==='cart'&&!L.cart)return;if(f.k[0]==='f'&&f.k!=='fert'&&!S.bought.includes('farmer'+L.i))return;if(f.k==='fhire'&&l>=3)return;
-  it.push({g:L.o.n+' farm',a:`f:${L.i}:${f.k}`,t:`${f.n} · Lv ${l} → ${l+1}`,w:f.w,c:flvCost(L.i,f.k,l),o:L.i,k:f.k})}));
+  it.push({g:'farm:'+L.i,a:`f:${L.i}:${f.k}`,ic:UIC[f.k]||'plots',t:f.n,lv:l,w:f.w,c:flvCost(L.i,f.k,l),o:L.i,k:f.k})}));
  return it}
 function hubPicks(items){const P=[],find=a=>items.find(x=>x.a===a),on=lines.filter(l=>l.on);
- const dp=S.depot.length/depCap();if(dp>=.85&&find('dx'))P.push({...find('dx'),why:`Depot is ${Math.round(dp*100)}% full. Carts can't unload.`,p:100});
- if(S.counter.length>=shopCap()*.9&&find('xs'))P.push({...find('xs'),why:'Shelf is almost full. A bigger shop sells more.',p:90});
- on.forEach(L=>{if(L.q>=20){const x=find(`f:${L.i}:press`);if(x)P.push({...x,why:`${L.q} ${L.o.n.toLowerCase()} sacks are waiting at the press.`,p:80+Math.min(9,L.q/20)})}
-  const ripe=L.plots.filter(p=>p.on&&p.p>=1&&!p.claim).length;if(ripe>=3){const x=find(`f:${L.i}:fhire`)||find(`f:${L.i}:fspd`);if(x)P.push({...x,why:`${ripe} ripe ${L.o.n.toLowerCase()} crops are waiting to be picked.`,p:70+ripe})}});
- if(S.rating<3){const x=find('u:helpers')||find('u:hspeed')||find('u:cashier');if(x)P.push({...x,why:'Customers are leaving unhappy. Serve them faster.',p:60})}
- for(const id in S.br){const b=S.br[id],sv=(b.sr||0)+(b.mr||0)>5?b.sr/(b.sr+b.mr):1;if(sv<.8){const x=cityById(id);P.push({a:'go:branch',t:`Fix ${x.n} branch`,w:`Served only ${Math.round(sv*100)}% of customers`,why:'Open the branch to see what it needs.',c:0,p:50});break}}
+ const dp=S.depot.length/depCap();if(dp>=.85&&find('dx'))P.push({...find('dx'),why:`Depot ${Math.round(dp*100)}% full. Carts can't unload.`,p:100});
+ if(S.counter.length>=shopCap()*.9&&find('xs'))P.push({...find('xs'),why:'Shelf almost full. Sell more with a bigger shop.',p:90});
+ on.forEach(L=>{if(L.q>=20){const x=find(`f:${L.i}:press`);if(x)P.push({...x,t:`${L.o.n} press`,why:`${L.q} sacks waiting at the press.`,p:80+Math.min(9,L.q/20)})}
+  const ripe=L.plots.filter(p=>p.on&&p.p>=1&&!p.claim).length;if(ripe>=3){const x=find(`f:${L.i}:fhire`)||find(`f:${L.i}:fspd`);if(x)P.push({...x,t:`${L.o.n}: ${x.t}`,why:`${ripe} ripe crops waiting to be picked.`,p:70+ripe})}});
+ if(S.rating<3){const x=find('u:helpers')||find('u:hspeed')||find('u:cashier');if(x)P.push({...x,why:'Customers leave unhappy. Serve them faster.',p:60})}
+ for(const id in S.br){const b=S.br[id],sv=(b.sr||0)+(b.mr||0)>5?b.sr/(b.sr+b.mr):1;if(sv<.8){const x=cityById(id);P.push({a:'go:branch',ic:'branch',t:`${x.n} branch`,why:`Served only ${Math.round(sv*100)}% of customers. Open it to see why.`,c:0,p:50});break}}
  if(!P.length){const ch=items.filter(x=>x.c>0).sort((p,q)=>p.c-q.c)[0];if(ch)P.push({...ch,why:'Cheapest upgrade right now.',p:1})}
- return P.sort((p,q)=>q.p-p.p).slice(0,3)}
-function hubBtn(x,pick){const can=S.coins>=x.c,e=eta(x.c);return `<button class="eb ${pick?'red':''}" data-h="${x.a}" ${x.c>0&&!can?'disabled':''}><b>${x.t}</b><small>${pick?x.why+'<br>':x.w+' · '}${x.c>0?fmt(x.c)+' coins':'Open'}${e&&!can?' · '+e:''}</small></button>`}
-function drawHub(force){const items=hubItems(),picks=hubPicks(items),key=JSON.stringify([items.map(x=>[x.a,x.c,S.coins>=x.c]),picks.map(p=>p.a)]);
- if(!force&&key===hubKey){$('hubTop').innerHTML=hubTop();return}hubKey=key;
- const groups={};items.forEach(x=>(groups[x.g]=groups[x.g]||[]).push(x));
- let h=`<div class="mkcard" id="hubTop">${hubTop()}</div><h4 class="mksub">Best next buys</h4><div class="ebtns hubpk">${picks.map(p=>hubBtn(p,true)).join('')||'<p>All set for now.</p>'}</div>`;
- for(const g in groups)h+=`<h4 class="mksub">${g}</h4><div class="ebtns">${groups[g].sort((p,q)=>p.c-q.c).map(x=>hubBtn(x)).join('')}</div>`;
- h+=`<h4 class="mksub">More ways to grow</h4><div class="ebtns"><button class="eb" data-h="go:branch"><b>Branches</b><small>Shops in other cities</small></button><button class="eb" data-h="go:mandi"><b>Mandi</b><small>Win towns, brand upgrades</small></button><button class="eb" data-h="go:raid"><b>Raid</b><small>Loot rival mills</small></button><button class="eb" data-h="go:bottles"><b>Bottles</b><small>Every sale worth more</small></button></div>`;
+ return P.sort((p,q)=>q.p-p.p).slice(0,4)}
+function uTile(x,hot){const can=S.coins>=x.c,e=eta(x.c);
+ return `<div class="ut ${hot?'hot':''}"><div class="uth">${ic(x.ic||'up')}${x.lv!=null?`<span class="lvp">Lv ${x.lv}</span>`:''}</div><b class="utn">${x.t}</b><small class="utw">${hot?x.why:x.w}</small>
+ <button class="ub ${x.c<=0||can?'ok':''}" data-h="${x.a}" ${x.c>0&&!can?'disabled':''}>${x.c>0?`${ic('coin','ci')}${fmt(x.c)}`:'Open'}</button>${e&&!can?`<em class="ueta">${e}</em>`:''}</div>`}
+function hubTabs(items,picks){const on=lines.filter(l=>l.on),hex=o=>'#'+OILS[o].oc.toString(16).padStart(6,'0');
+ const T=[['fix',`Fix now${picks.filter(p=>p.p>1).length?` <b class="tb">${picks.filter(p=>p.p>1).length}</b>`:''}`],['shop','Shop & depot'],...on.map(L=>['farm:'+L.i,`<i class="dot" style="background:${hex(L.i)}"></i>${L.o.n}`]),['more','More']];
+ return `<div class="htabs">${T.map(t=>`<button class="${HTAB===t[0]?'on':''}" data-ht="${t[0]}">${t[1]}</button>`).join('')}</div>`}
+function drawHub(force){const items=hubItems(),picks=hubPicks(items),key=JSON.stringify([HTAB,items.map(x=>[x.a,x.c,S.coins>=x.c]),picks.map(p=>p.a),Math.floor(S.coins/1000)]);
+ const top=$('hubTop');if(top)top.innerHTML=hubTop();if(!force&&key===hubKey)return;hubKey=key;
+ let h=`<div class="hubtop" id="hubTop">${hubTop()}</div>${hubTabs(items,picks)}`;
+ if(HTAB==='fix')h+=`<p class="hsub">These fix what is slowing your mill right now.</p><div class="ugrid">${picks.map(p=>uTile(p,p.p>1)).join('')||'<p>All set for now.</p>'}</div>`;
+ else if(HTAB==='more')h+=`<div class="ugrid">${[['go:branch','branch','Branches','Shops in other cities'],['go:mandi','mandi','Mandi','Win towns, upgrade brand'],['go:raid','raid','Raid','Loot rival mills'],['go:bottles','bottle','Bottles','Every sale worth more'],['go:helper','helper','Helper settings','Trip size and shelf limits']].map(([a,i,t,w])=>uTile({a,ic:i,t,w,c:0})).join('')}</div>`;
+ else{const list=items.filter(x=>x.g===HTAB).sort((p,q)=>p.c-q.c);h+=`<div class="ugrid">${list.map(x=>uTile(x)).join('')||'<p>Nothing to upgrade here yet.</p>'}</div>`}
  $('hubBody').innerHTML=h}
-function hubTop(){const r=ipm();return `<div class="mkhead"><b>${fmt(S.coins)} coins</b><span>Earning ~${fmt(r)}/min</span></div><p class="mkp" style="margin:4px 0 0">Red buttons fix what is slowing your mill right now. Grey ones show how long until you can afford them.</p>`}
+function hubTop(){return `${ic('coin','ci2')}<div><b>${fmt(S.coins)}</b><small>Earning ~${fmt(ipm())}/min</small></div>`}
 function hubAct(a){const [t,v]=a.split(':');
- if(t==='go'){$('hub').hidden=true;if(v==='mandi'){$('mkW').hidden=false;drawMandi(true)}else if(v==='raid'){$('raidP').hidden=false;drawRaid()}else{ETAB=v;$('emp').hidden=false;drawEmp(true)}return}
+ if(t==='go'){$('hub').hidden=true;if(v==='mandi'){$('mkW').hidden=false;drawMandi(true)}else if(v==='raid'){$('raidP').hidden=false;drawRaid()}else if(v==='helper'){drawHelper();$('hp').hidden=false}else{ETAB=v;$('emp').hidden=false;drawEmp(true)}return}
  if(t==='xs'){const c=expCost()-EXP.paid;if(S.coins>=c&&shopCap()<1000){S.coins-=c;expandShop()}}
  else if(t==='u'){const u=UPS.find(q=>q.id===v),lv=S.up[u.id]||0,c=u.cost(lv)-(u.paid||0);if(S.coins>=c&&lv<u.max){S.coins-=c;u.paid=0;S.up[u.id]=lv+1;u.on(lv+1);SFX.buy();burst(u.x,.6,u.z,0x7cc0ff,24,6);banner(`${u.name} upgraded to level ${lv+1}`,true,2.5)}}
  else empAct(a,null);
  drawHub(true)}
+
 
 // ---------- daily goals: 3 a day, a chest for finishing all, streak bonus
 const dayStr=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
@@ -979,16 +1114,22 @@ function track(t,o,v){const G=S.goals;if(!G)return;G.list.forEach(g=>{if(g.done|
  g.p=GMAX[t]?Math.max(g.p,v):g.p+v;if(g.p>=g.n){g.p=g.n;g.done=true;banner('Goal complete: '+GTXT[g.t](g)+'. Claim it in Goals',true,3);SFX.happy()}})}
 const chestVal=()=>{const on=lines.filter(l=>l.on),G=S.goals;return nice(on[on.length-1].o.p*120*(1+.3*(on.length-1))*1.6**(G?.round||0)*(1+.1*Math.min(5,S.streak||0)))};
 function drawGoals(){const G=S.goals;if(!G)return;rollDaily();const ready=G.list.filter(g=>g.done&&!g.claimed).length+(G.list.every(g=>g.claimed)&&!G.chest?1:0)+(S.login.claimed?0:1)+(S.wheel.free?1:0);
- $('gBadge').textContent=ready||'';if($('gp').hidden)return;
+ $('gBadge').textContent=ready||'';if($('gp').hidden)return;drawRTabs();
  const ms=new Date(new Date().setHours(24,0,0,0))-new Date(),hh=Math.floor(ms/36e5),mm=Math.floor(ms/6e4)%60;
  $('gSub').textContent=(G.round?`Bonus round ${G.round} · `:'')+`New goals in ${hh}h ${mm}m`+(S.streak?` · ${S.streak}-day streak`:'');
- const h=G.list.map((g,k)=>`<div class="goal${g.done?' done':''}${g.claimed?' claimed':''}"><b><span class="tier t${g.k??0}">${TIER[g.k??0]}</span>${GTXT[g.t](g)}</b><span class="rw">+${fmt(g.r)} coins</span>
+ const GIC={sell:'bottle',serve:'helper',earn:'coin',rat:'rats',raid:'rats',combo:'speed',harvest:'plots',rating:'brand',nolose:'shield',noexp:'cold',export:'ship',levelup:'up',campaign:'ads',branch:'branch',attack:'raid',town:'mandi'};
+ const h=G.list.map((g,k)=>`<div class="goal${g.done?' done':''}${g.claimed?' claimed':''}"><b>${ic(GIC[g.t]||'goals','gi')}<span class="tier t${g.k??0}">${TIER[g.k??0]}</span>${GTXT[g.t](g)}</b><span class="rw">+${fmt(g.r)} coins</span>
   <div class="gbar"><i style="width:${Math.min(100,g.p/g.n*100)}%"></i></div><span class="pr">${g.t==='rating'?'★ '+(+g.p).toFixed(1)+' / ★ '+g.n.toFixed(1):g.t==='noexp'?Math.floor(g.p/60)+':'+String(Math.floor(g.p)%60).padStart(2,'0')+' / '+g.n/60+':00':fmt(g.p)+' / '+fmt(g.n)}</span>
   ${g.claimed?'<span class="pr">Claimed</span>':g.done?`<button class="claim" data-g="${k}">Claim</button>`:g.sw?'<span></span>':`<button class="swap" data-s="${k}">Swap · watch ad</button>`}</div>`).join('');
  setHTML('gList',h);
  const all=G.list.every(g=>g.claimed),c=`Daily chest: finish all 3 goals for <b>+${fmt(chestVal())} coins</b>${S.streak?` (streak bonus +${Math.min(5,S.streak)*10}%)`:''}${G.chest?'<button id="gBonus">Start bonus round · harder goals, bigger rewards</button>':`<button id="gChestBtn" ${all?'':'disabled'}>Open chest</button>`}`;
  setHTML('gChest',c)}
-$('goalsBtn').addEventListener('click',()=>{$('gp').hidden=false;drawDaily();drawGoals()});
+let RTAB='login';
+function drawRTabs(){const G=S.goals,gl=G?G.list.filter(g=>g.done&&!g.claimed).length:0,n={login:S.login.claimed?0:1,wheel:S.wheel.free?1:0,goals:gl};
+ $('rTabs').innerHTML=[['login','cal','Login'],['wheel','wheel','Wheel'],['goals','goals','Goals']].map(([k,i,t])=>`<button class="${RTAB===k?'on':''}" data-rt="${k}">${ic(i,'ci')}${t}${n[k]?` <b class="tb">${n[k]}</b>`:''}</button>`).join('');
+ document.querySelectorAll('.rsec2').forEach(e=>e.hidden=e.dataset.rs!==RTAB)}
+$('rTabs').addEventListener('click',e=>{const b=e.target.closest('[data-rt]');if(!b)return;RTAB=b.dataset.rt;drawRTabs()});
+$('goalsBtn').addEventListener('click',()=>{const G=S.goals;RTAB=!S.login.claimed?'login':S.wheel.free?'wheel':'goals';$('gp').hidden=false;drawDaily();drawGoals();drawRTabs()});
 $('gpDone').addEventListener('click',()=>{$('gp').hidden=true});
 $('gp').addEventListener('click',e=>{const G=S.goals,b=e.target.closest('button');if(!b||b.disabled||!G)return;
  if(b.dataset.g!=null){const g=G.list[+b.dataset.g];if(g.done&&!g.claimed){g.claimed=true;S.coins+=g.r;SFX.coin();burst(P.g.position.x,1.5,P.g.position.z,0xf5b800,16,5)}}
@@ -1007,7 +1148,7 @@ function rollDaily(){const t=dayStr();S.login=S.login||{day:'',step:0,claimed:fa
  if(S.wheel.day!==t){S.wheel={day:t,free:true,ads:0}}}
 const loginReward=st=>({coins:nice(hiP()*(st===7?400:40*st)*SALEM()),seed:st===7?1:0});
 function drawDaily(){rollDaily();const L=S.login,r=loginReward(L.step);
- setHTML('gLogin',`<div class="erow2"><h3 style="margin:0">Daily login · Day ${L.step} of 7</h3><div class="days">${[1,2,3,4,5,6,7].map(d=>`<span class="${d<L.step||(d===L.step&&L.claimed)?'done':d===L.step?'now':''}">Day ${d}${d===7?'<br>Seed':''}</span>`).join('')}</div>
+ setHTML('gLogin',`<div class="erow2"><h3 style="margin:0">Daily login · Day ${L.step} of 7</h3><div class="days">${[1,2,3,4,5,6,7].map(d=>`<span class="${d<L.step||(d===L.step&&L.claimed)?'done':d===L.step?'now':''}">${ic(d===7?'gift':d<L.step||(d===L.step&&L.claimed)?'cal':'coin','ci')}Day ${d}</span>`).join('')}</div>
   <button class="eb2" data-l="1" ${L.claimed?'disabled':''}>${L.claimed?'Come back tomorrow for Day '+(L.step%7+1):`Claim ${fmt(r.coins)} coins${r.seed?' + 1 Golden Seed':''}`}</button></div>`);
  const W=S.wheel;$('spin').textContent=spinning?'Spinning…':W.free?'Free spin':W.ads<3?`Spin again · watch ad (${3-W.ads} left)`:'No spins left today';$('spin').disabled=spinning||(!W.free&&W.ads>=3)}
 function wheelPrize(k){const hp=hiP()*SALEM(),m=$('wMsg');let t='';
@@ -1028,7 +1169,7 @@ $('gLogin').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if
  const r=loginReward(L.step);S.coins+=r.coins;S.seeds+=r.seed;L.claimed=true;SFX.buy();banner(`Day ${L.step} reward: +${fmt(r.coins)} coins${r.seed?' and a Golden Seed!':''}`,true,3);burst(P.g.position.x,1.5,P.g.position.z,0xffd84d,24,6);drawDaily();drawGoals()});
 // shop inventory
 function drawStock(){const on=lines.filter(l=>l.on),n=S.counter.length;
- const SC=shopCap();$('stockBtn').textContent=`Stock ${n}/${SC}`;drawExp();if($('sp').hidden)return;
+ const SC=shopCap();$('stockN').textContent=`${n}/${SC}`;drawExp();if($('sp').hidden)return;
  $('spSub').textContent=n>=SC?'Counter is full. Customers must buy before more can go on.':n===0?'Counter is empty. Customers are waiting for oil.':`${n} of ${SC} counter spaces filled`;
  $('spSub').textContent+=` · Oil expires after about ${LIFE[0]/60|0} min. Lost to expiry: ${fmt(S.lost||0)} coins`+(S.cold?' · Cold storage slows depot expiry':'');
  $('spBar').style.width=n/SC*100+'%';
@@ -1065,13 +1206,13 @@ const arrow=new T.Group();scene.add(arrow);const ac=mesh(new T.ConeGeometry(.3,.
 const HINTS=['Walk into the ripe mustard to harvest it','Carry the seeds to the yellow pad at the press','Pick up oil bottles from the blue pad','Stock the shop counter. Customers buy the oil in their bubble before their patience runs out','Walk over the cash to collect it','Stand on a yellow pad to buy upgrades'];
 
 // ---------- save
-function snap(){return {ips:S.ips||0,capFix:1,depLvl:S.depLvl||0,mk:S.mk||null,pq:lines.map(l=>l.q),rx:S.rx||null,mgr:S.mgr,dem:S.dem,login:S.login,wheel:S.wheel,br:S.br,user:USER||'',name:S.name||'',camp:S.camp,ts:Date.now(),seeds:S.seeds,runEarned:S.runEarned,life:S.life,lv:S.lv,bottle:S.bottle,def:S.def,decor:S.decor,outfit:S.outfit,owned:S.owned||[0],ct:S.ct,offers:S.offers,troph:S.troph,up:S.up,goals:S.goals,streak:S.streak||0,streakDay:S.streakDay||'',coins:S.coins,cash:S.cash,counter:S.counter,bought:S.bought,rating:S.rating,wave:S.wave,depot:S.depot,lost:S.lost||0,shopLvl:S.shopLvl,expPaid:EXP.paid,plan:S.plan,smart:S.smart,hv:2,paid:Object.fromEntries(SEQ.filter(d=>d.paid).map(d=>[d.id,d.paid])),tut:S.tut,lines:lines.map(L=>[L.q,L.out]),items:P.items}}
+function snap(){return {gd:S.gd||{},seen:S.seen||{},ips:S.ips||0,capFix:1,depLvl:S.depLvl||0,mk:S.mk||null,pq:lines.map(l=>l.q),rx:S.rx||null,mgr:S.mgr,dem:S.dem,login:S.login,wheel:S.wheel,br:S.br,user:USER||'',name:S.name||'',camp:S.camp,ts:Date.now(),seeds:S.seeds,runEarned:S.runEarned,life:S.life,lv:S.lv,bottle:S.bottle,def:S.def,decor:S.decor,outfit:S.outfit,owned:S.owned||[0],ct:S.ct,offers:S.offers,troph:S.troph,up:S.up,goals:S.goals,streak:S.streak||0,streakDay:S.streakDay||'',coins:S.coins,cash:S.cash,counter:S.counter,bought:S.bought,rating:S.rating,wave:S.wave,depot:S.depot,lost:S.lost||0,shopLvl:S.shopLvl,expPaid:EXP.paid,plan:S.plan,smart:S.smart,hv:2,paid:Object.fromEntries(SEQ.filter(d=>d.paid).map(d=>[d.id,d.paid])),tut:S.tut,lines:lines.map(L=>[L.q,L.out]),items:P.items}}
 function load(d){if(!d||!d.bought)return;
  S.mk=d.mk||null;S.rx=d.rx||null;if(d.pq)d.pq.forEach((v,k)=>{if(lines[k])lines[k].q=Math.min(400,v|0)});S.mgr=d.mgr||0;S.dem=d.dem||{};if(S.mgr)spawnManager();S.br=d.br||{};Object.values(S.br).forEach(fixBranch);S.login=d.login||null;S.wheel=d.wheel||null;S.camp=d.camp||null;S.name=d.name||'';S.seeds=d.seeds||0;S.runEarned=d.runEarned||0;S.life=d.life||0;S.lv=d.lv||{};S.bottle=d.bottle||0;S.def=Object.assign({power:0,dog:0,fence:0},d.def||{});
  S.decor=d.decor||[];S.decor.forEach(buildDecor);S.owned=d.owned||[0];if(d.outfit){applyOutfit(d.outfit,0);S.outfit=d.outfit}S.ct=d.ct||null;S.offers=d.offers||null;
  S.troph=d.troph||[];S.troph.forEach(k=>{if(k<TANG.length)buildTrophy(k)});if(S.def.dog)spawnDog();
  S.up=d.up||{};for(let k=0;k<(S.up.helpers||0);k++)spawnHelper();S.goals=d.goals||null;S.streak=d.streak||0;S.streakDay=d.streakDay||'';S.coins=d.coins||0;S.cash=d.cash||0;S.rating=d.rating||3;S.wave=d.wave||0;S.depot=(d.depot||[]).map(x=>typeof x==='number'?{o:x,e:LIFE[x]}:x);S.lost=d.lost||0;S.shopLvl=d.shopLvl||0;EXP.paid=d.expPaid||0;S.plan=Array.isArray(d.plan)?d.plan:[];S.smart=d.hv===2?!!d.smart:true;if(d.pick)OILS.forEach((_,i)=>{if(!d.pick.includes(i))planFor(i).carry=0});S.counter=(d.counter||[]).map(x=>typeof x==='number'?{o:x,e:LIFE[x]}:x);S.tut=d.tut||0;P.items=d.items||[];
- S.depLvl=d.depLvl||0;
+ S.depLvl=d.depLvl||0;S.gd=d.gd||{};S.seen=d.seen||{};
  d.bought.forEach(id=>{const def=SEQ.find(x=>x.id===id);if(def&&!S.bought.includes(id)){S.bought.push(id);apply(def)}});
  SEQ.forEach(x=>{if(d.paid&&d.paid[x.id])x.paid=d.paid[x.id]});
  (d.lines||[]).forEach((a,i)=>{if(lines[i]){lines[i].q=a[0]||0;lines[i].out=a[1]||0}});
@@ -1159,7 +1300,7 @@ function battleTick(dt){if(BT.pend){if(pinch||ptrs.size>=2)BT.pend=null;else if(
 function deployAt(x,z){const b=BT,t=TROOPS.find(q=>q.k===b.sel);if(!t||(RX().army[t.k]||0)<=0){const n=TROOPS.find(q=>(RX().army[q.k]||0)>0);if(n){b.sel=n.k;drawBUI(true)}return}
  const r2=Math.hypot(x,z);if(r2<11.6){banner('Send troops from outside the red line',false,1.5);return}if(r2>24)return;RX().army[t.k]--;b.deployed++;spawnTroop(t,x,z)}
 function drawBUI(force){const b=BT;if(!b)return;const {pc,st}=bStats();$('bTop').innerHTML=`<b>${b.rv.name.replace(/[<>&]/g,'')}</b> · ${Math.max(0,Math.ceil(b.t))}s<br><span class="bst">${'★'.repeat(st)}${'☆'.repeat(3-st)}</span> ${pc}% · Loot ${fmt(b.loot)}${cropTxt(b.cl)?' · '+cropTxt(b.cl):''}`;
- setHTML('bTroops',TROOPS.map(t=>`<button class="${b.sel===t.k?'on':''}" data-tr="${t.k}" ${(RX().army[t.k]||0)?'':'disabled'}><b>${t.n}</b><small>×${RX().army[t.k]||0}</small></button>`).join('')+`<button class="end" data-tr="end">End battle</button>`)}
+ setHTML('bTroops',TROOPS.map(t=>`<button class="bt ${b.sel===t.k?'on':''}" data-tr="${t.k}" ${(RX().army[t.k]||0)?'':'disabled'}>${ic('t_'+t.k)}<b>${t.n}</b><small>×${RX().army[t.k]||0}</small></button>`).join('')+`<button class="end" data-tr="end">End battle</button>`)}
 function endBattle(){const b=BT;if(b.over)return;b.over=true;b.hold=null;const {pc,st}=bStats();const rx=RX();
  const diff=Math.max(.5,Math.min(1.6,1+(b.rv.tr-rx.tr)/400)),dt2=st?Math.round((8+st*7)*diff):-Math.round(10/diff);rx.tr=Math.max(0,rx.tr+dt2);if(st)rx.wins=(rx.wins||0)+1;rx.best=Math.max(rx.best||0,rx.tr);
  S.coins+=b.loot;earn(b.loot);if(st)track('attack',null,1);for(const k in b.cl){const L2=lines[+k];if(L2&&L2.on)L2.q+=b.cl[k]}
@@ -1171,18 +1312,25 @@ const BRC=new T.Raycaster(),BPL=new T.Plane(new T.Vector3(0,1,0),0),BV=new T.Vec
 function cropTxt(c){return Object.entries(c||{}).filter(e=>e[1]>0).map(([k,v])=>`+${v} ${OILS[+k].n.toLowerCase()} sacks`).join(', ')}
 function bPoint(e){BN.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);BRC.setFromCamera(BN,BT.cam);return BRC.ray.intersectPlane(BPL,BV)?{x:BV.x,z:BV.z}:null}
 // raid menu
-function drawRaid(){const rx=RX(),L=league(rx.tr),used=armyUsed(),cap=armyCap();let h=`<div class="erow"><h3><span style="color:${L[2]}">${L[1]} league</span> · ${rx.tr} trophies</h3><p>Wins ${rx.wins||0} · Best ${rx.best||0} trophies</p></div>
- <div class="erow"><h3>Army · ${used}/${cap} space</h3><div class="ebtns">`+TROOPS.map(t=>`<button class="eb" data-r="t:${t.k}" ${used+t.house>cap||S.coins<trCost(t)?'disabled':''}><b>${t.n} ×${rx.army[t.k]||0}</b><small>${t.w} · ${t.house} space · ${fmt(trCost(t))}</small></button>`).join('')+`</div></div>
- <div class="erow"><h3>Barracks · Lv ${rx.bar||0}</h3><div class="ebtns">${btn('rb','Upgrade barracks','+6 army space',barCost(),false).replace('data-a=','data-r=')}</div></div>
- <div class="erow"><h3>Training ground</h3><div class="ebtns">`+TROOPS.map(t=>btn('rl:'+t.k,`${t.n} Lv ${labLv(t.k)} → ${labLv(t.k)+1}`,'+15% health and damage',labCost(t),false).replace('data-a=','data-r=')).join('')+`</div></div>`;
- if(RIVAL)h+=`<div class="erow"><h3>${RIVAL.name.replace(/[<>&]/g,'')} · ${RIVAL.tr} trophies</h3><p>Loot available: <b>${fmt(RIVAL.loot)}</b> coins${Object.keys(RIVAL.crops||{}).length?' and <b>'+Object.entries(RIVAL.crops).map(([k,v])=>v+' '+OILS[+k].n.toLowerCase()).join(' + ')+'</b> crop sacks':''} · Defence level ${RIVAL.lv.toFixed(1)}</p><div class="ebtns"><button class="eb red" data-r="go" ${used?'':'disabled'}><b>Attack!</b><small>${used?'Your army is ready':'Train some troops first'}</small></button>${btn('rn','Next rival','Skip this one',scoutCost(),false).replace('data-a=','data-r=')}</div></div>`;
- else h+=`<div class="erow"><h3>Find a rival mill to raid</h3><div class="ebtns">${btn('rf','Find rival','Scout a nearby mill',scoutCost(),false).replace('data-a=','data-r=')}</div></div>`;
+function drawRaid(){const rx=RX(),L=league(rx.tr),used=armyUsed(),cap=armyCap(),tic={farmer:'t_farmer',sling:'t_sling',cart:'t_cart'};
+ let h=`<div class="rhead"><div class="lg" style="--lc:${L[2]}">${ic('trophy')}</div><div><b style="color:${L[2]}">${L[1]} league</b><small>${rx.tr} trophies · ${rx.wins||0} wins · best ${rx.best||0}</small></div></div>`;
+ if(RIVAL){const cr=Object.entries(RIVAL.crops||{});h+=`<div class="rival"><div class="rvt">${ic('store')}<div><b>${esc(RIVAL.name)}</b><small>${RIVAL.tr} trophies · defence ${RIVAL.lv.toFixed(1)}</small></div></div>
+  <div class="loot"><span>${ic('coin','ci')}<b>${fmt(RIVAL.loot)}</b>&nbsp;coins</span>${cr.map(([k,v])=>`<span>${ic('sack','ci')}<b>${v}</b>&nbsp;${OILS[+k].n.toLowerCase()} sacks</span>`).join('')}</div>
+  <button class="startraid" data-r="go" ${used?'':'disabled'}>${ic('raid','ci3')}<span>${used?'START RAID':'Train troops first'}</span></button>
+  <button class="nextrv" data-r="rn" ${S.coins<scoutCost()?'disabled':''}>Next rival · ${ic('coin','ci')}${fmt(scoutCost())}</button></div>`}
+ else h+=`<div class="rival"><div class="rvt">${ic('scout')}<div><b>Find a rival mill</b><small>Scout a mill nearby, see its loot, then attack</small></div></div><button class="startraid find" data-r="rf" ${S.coins<scoutCost()?'disabled':''}>${ic('scout','ci3')}<span>FIND RIVAL · ${fmt(scoutCost())}</span></button></div>`;
+ h+=`<h4 class="rsec">Your army <span>${used}/${cap} space</span></h4><div class="capbar"><i style="width:${Math.min(100,used/cap*100)}%"></i></div><div class="ugrid tr3">`+TROOPS.map(t=>{const can=used+t.house<=cap&&S.coins>=trCost(t);
+  return `<div class="ut troop"><div class="uth tbig">${ic(tic[t.k])}<span class="cnt">×${rx.army[t.k]||0}</span></div><b class="utn">${t.n}</b><small class="utw">${t.w} · ${t.house} space</small><button class="ub ${can?'ok':''}" data-r="t:${t.k}" ${can?'':'disabled'}>+ Train · ${fmt(trCost(t))}</button></div>`}).join('')+`</div>
+ <h4 class="rsec">Make them stronger</h4><div class="ugrid tr3">`+TROOPS.map(t=>{const c=labCost(t),can=S.coins>=c;
+  return `<div class="ut"><div class="uth">${ic(tic[t.k])}<i class="ic badge">${ICO.anvil}</i><span class="lvp">Lv ${labLv(t.k)}</span></div><b class="utn">${t.n}</b><small class="utw">+15% health and damage</small><button class="ub ${can?'ok':''}" data-r="rl:${t.k}" ${can?'':'disabled'}>${ic('coin','ci')}${fmt(c)}</button></div>`}).join('')+
+ `<div class="ut"><div class="uth">${ic('barracks')}<span class="lvp">Lv ${rx.bar||0}</span></div><b class="utn">Barracks</b><small class="utw">+6 army space</small><button class="ub ${S.coins>=barCost()?'ok':''}" data-r="rb" ${S.coins>=barCost()?'':'disabled'}>${ic('coin','ci')}${fmt(barCost())}</button></div></div>`;
  setHTML('raidBody',h)}
+
 
 // ===== MANDI PRICE WAR =====
 const NEXT_UPDATE=false; // lab test + spies (Adulteration Bust) ship in a later update
 const SUF=['Oil Co.','Ghani House','Tel Bhandar','Oils & Sons','Traders','Oil Syndicate'],RCOL=['#d9481c','#8e44ad','#2a6fdb'],HOLD=20;
-const rpick=a=>a[Math.floor(Math.random()*a.length)],esc=t=>String(t).replace(/[<>&]/g,'');
+const rpick=a=>a[Math.floor(Math.random()*a.length)],esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const MK=()=>{const m=S.mk||(S.mk={me:.5,price:1,town:1,won:0,rv:[],flood:0,ev:25,lab:0,spy:200});if(m.brand==null)m.brand=0;if(!m.rv.length)newTown(m);
  m.rv.forEach(r=>{if(r.q0==null)r.q0=r.q;if(r.h==null)r.h=0});return m};
 function newTown(m){const n=Math.min(3,1+Math.floor(m.town/2)),pw=.7+.3*(m.town-1);m.rv=[];
@@ -1223,20 +1371,20 @@ let mkKey='';
 function drawMandi(force){const m=MK();
  const key=JSON.stringify([m.town,m.price,m.flood>0,m.brand,S.coins>=mkCost.flood(),S.coins>=mkCost.brand(),m.rv.map(r=>[r.n,S.coins>=mkCost.buy(r),S.coins>=mkCost.poach(r)])]);
  if(force||key!==mkKey){mkKey=key;const pb=(v,t)=>`<button class="${Math.abs(m.price-v)<.01?'on':''}" data-m="p:${v}">${t}</button>`;
-  let h=`<div class="mkcard"><div class="mkhead"><b>Town ${m.town}</b><span>Captured: ${m.won}</span></div><div id="mkLive"></div></div>
-  <div class="mktip" id="mkTip"></div>
-  <div class="mkcard"><div class="mkhead"><b>Your price</b><span id="mkStr"></span></div><div class="seg">${pb(.75,'Cheap<small>75% · more customers</small>')}${pb(1,'Fair<small>100%</small>')}${pb(1.35,'Premium<small>135% · more per bottle</small>')}</div>
-  <div class="ebtns" style="margin-top:8px">${m.flood>0?`<button class="eb on2" disabled><b>Market flooded</b><small id="mkFl"></small></button>`:btn('fl','Flood the market','Strength ×1.7 for 60s',mkCost.flood(),false).replace('data-a=','data-m=')}
-  ${btn('br',`Upgrade brand · Lv ${m.brand}→${m.brand+1}`,'+20% strength, forever',mkCost.brand(),false).replace('data-a=','data-m=')}</div></div>
-  <h4 class="mksub">Rivals in town</h4>`;
-  m.rv.forEach((r,i)=>{h+=`<div class="mkcard rv" style="--c:${RCOL[i%3]}"><div class="mkhead"><b>${esc(r.n)}</b><span id="mkR${i}"></span></div>
-   <div class="rbar"><i id="mkB${i}"></i><em id="mkL${i}"></em></div><p class="mkst" id="mkS${i}"></p><div class="ebtns">
-   ${btn('b:'+i,'Buy out stock','Take 35% of his share now',mkCost.buy(r),false).replace('data-a=','data-m=')}
-   ${btn('w:'+i,'Poach workers','His strength −20%, forever',mkCost.poach(r),false).replace('data-a=','data-m=')}</div></div>`});
+  const mt=(act,icn,t,w,c,on)=>{const can=S.coins>=c;return `<div class="ut ${on?'live':''}"><div class="uth">${ic(icn)}</div><b class="utn">${t}</b><small class="utw">${w}</small>${on?`<button class="ub ok" disabled>${on}</button>`:`<button class="ub ${can?'ok':''}" data-m="${act}" ${can?'':'disabled'}>${ic('coin','ci')}${fmt(c)}</button>`}</div>`};
+  let h=`<div class="hubtop">${ic('mandi','ci2')}<div><b>Town ${m.town}</b><small>Towns captured: ${m.won}</small><small id="mkStr" style="display:block;color:#ffd84d"></small></div></div>
+  <div class="mkcard"><div id="mkLive"></div></div><div class="mktip" id="mkTip"></div>
+  <h4 class="rsec">Your price</h4><div class="seg">${pb(.75,`${ic('coin','ci')}Cheap<small>75% · more customers</small>`)}${pb(1,'Fair<small>100%</small>')}${pb(1.35,`${ic('brand','ci')}Premium<small>135% · more per bottle</small>`)}</div>
+  <h4 class="rsec">Boosts</h4><div class="ugrid two">${mt('fl','flood','Flood the market','Strength ×1.7 for 60s',mkCost.flood(),m.flood>0?'<span id="mkFl"></span>':'')}${mt('br','brand',`Brand · Lv ${m.brand}`,'+20% strength in every town, forever',mkCost.brand(),'')}</div>
+  <h4 class="rsec">Rivals in town</h4>`;
+  m.rv.forEach((r,i)=>{const cb=S.coins>=mkCost.buy(r),cp=S.coins>=mkCost.poach(r);h+=`<div class="mkcard rv" style="--c:${RCOL[i%3]}"><div class="mkhead"><span class="rav">${ICO.store}</span><b>${esc(r.n)}</b><span id="mkR${i}" class="rpc"></span></div>
+   <div class="rbar"><i id="mkB${i}"></i><em id="mkL${i}"></em></div><p class="mkst" id="mkS${i}"></p><div class="rvact">
+   <button class="ra ${cb?'ok':''}" data-m="b:${i}" ${cb?'':'disabled'}>${ic('buyout')}<span><b>Buy out stock</b><small>−35% his share now · ${fmt(mkCost.buy(r))}</small></span></button>
+   <button class="ra ${cp?'ok':''}" data-m="w:${i}" ${cp?'':'disabled'}>${ic('poach')}<span><b>Poach workers</b><small>−20% strength forever · ${fmt(mkCost.poach(r))}</small></span></button></div></div>`});
   $('mkBody').innerHTML=h}
- const line=mkLine(),lv=$('mkLive');if(lv)lv.innerHTML=shareBar(m);const fl=$('mkFl');if(fl)fl.textContent=Math.ceil(m.flood)+'s left';
+ const line=mkLine(),lv=$('mkLive');if(lv)lv.innerHTML=shareBar(m);const fl=$('mkFl');if(fl)fl.textContent='Flooded · '+Math.ceil(m.flood)+'s';
  const tp=$('mkTip');if(tp)tp.innerHTML=mkTip(m);
- const rs=m.rv.reduce((a,r)=>a+mkAtt(r),0),st=$('mkStr');if(st)st.textContent=`Strength: you ${mkAtt(null).toFixed(1)} · rivals ${rs.toFixed(1)}`;
+ const rs=m.rv.reduce((a,r)=>a+mkAtt(r),0),st=$('mkStr');if(st)st.textContent=`strength: you ${mkAtt(null).toFixed(1)} vs rivals ${rs.toFixed(1)}`;
  m.rv.forEach((r,i)=>{const a=$('mkR'+i),b=$('mkB'+i),l=$('mkL'+i),s=$('mkS'+i);if(a)a.textContent=Math.round(r.sh*100)+'%';
   if(b){b.style.width=Math.min(100,r.sh*200)+'%';b.className=r.sh<line?'under':''}if(l)l.style.left=line*200+'%';
   if(s)s.innerHTML=r.sh<line?`<b class="good">Under the line · quits in ${Math.ceil(HOLD-r.h)}s</b>`:`Get him under <b>${Math.round(line*100)}%</b> for ${HOLD}s`+(r.pr<1?` · <span class="warn">price cut ${Math.round(r.pr*100)}%</span>`:r.pr>1?' · pricey today':'')+` · strength ${mkAtt(r).toFixed(1)}`})}
@@ -1276,6 +1424,33 @@ function spyTick(dt){const s=SPY,p=s.P.g.position;s.L.p.set(p.x,2.6,p.z);s.t+=dt
  else if(moveTo(s.P,4,52,4.2,dt))endSpy()}
 function endSpy(){if(!SPY)return;scene.remove(SPY.P.g);unlabel(SPY.L);SPY=null}
 
+// ===== FIRST-TIME GUIDE: glowing dock button + one line, then a one-time intro on each screen =====
+const GSTEPS=[
+ {k:'hub',b:'hubBtn',t:'Tap Upgrades to make your mill faster'},
+ {k:'shop',b:'stockBtn',t:'Tap Shop to see what is on your shelf'},
+ {k:'rw',b:'goalsBtn',t:'Tap Rewards to claim free daily coins'},
+ {k:'mk',b:'mkBtn',t:'Tap Mandi to win customers from rival oil shops'},
+ {k:'raid',b:'raidBtn',t:'Tap Raid to train troops and loot a rival mill'},
+ {k:'emp',b:'empBtn',t:'Tap Empire to open shops in new cities'}];
+const INTRO={
+ hub:['Upgrades','Red cards fix what is slowing your mill right now. Use the tabs for your shop, depot and each farm. A price turns green when you can afford it.'],
+ shop:['Your shop','See every oil on your shelf and in the depot. Helpers keep the shelf stocked by what customers want most.'],
+ rw:['Daily rewards','Claim a login gift every day, spin the free lucky wheel, and finish 3 daily goals to open the chest.'],
+ mk:['Mandi price war','Rival shops fight you for customers. Push a rival under the black line on his bar and keep him there 20 seconds. He quits. The yellow box always tells you the next move.'],
+ raid:['Raids','Train troops, find a rival mill, then tap START RAID. In battle, pick a troop at the bottom and tap outside the red circle to send it in. Win coins, crop sacks and trophies.'],
+ emp:['Your empire','Branch shops in new cities, social media ads, better bottles, defence, exports and more. Pick a tab at the top.']};
+const DOCKK={hubBtn:'hub',stockBtn:'shop',goalsBtn:'rw',mkBtn:'mk',raidBtn:'raid',empBtn:'emp'},PANEL={hub:'hub',shop:'sp',rw:'gp',mk:'mkW',raid:'raidP',emp:'emp'};
+let gdWait=0;
+function guideText(dt){S.gd=S.gd||{};document.querySelectorAll('#menu .glow').forEach(e=>e.classList.remove('glow'));
+ if(S.tut<6||BT)return '';const st=GSTEPS.find(g=>!S.gd[g.k]);if(!st)return '';
+ if(gdWait>0){gdWait-=dt;return ''}
+ $(st.b).classList.add('glow');return st.t}
+function showIntro(k){S.seen=S.seen||{};if(S.seen[k])return;const p=$(PANEL[k]);if(!p)return;const box=p.querySelector('.box');if(!box||box.querySelector('.intro'))return;
+ const [t,w]=INTRO[k],d=document.createElement('div');d.className='intro';d.innerHTML=`${ic(DOCKK_IC[k],'ci3')}<div><b>${t}</b><p>${w}</p></div><button>Got it</button>`;
+ d.querySelector('button').onclick=()=>{S.seen[k]=1;d.remove()};const h2=box.querySelector('h2');h2?h2.after(d):box.prepend(d)}
+const DOCKK_IC={hub:'up',shop:'shop',rw:'gift',mk:'mandi',raid:'raid',emp:'empire'};
+$('menu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=DOCKK[b.id];if(!k)return;S.gd=S.gd||{};if(!S.gd[k]){S.gd[k]=1;gdWait=12}setTimeout(()=>showIntro(k),0)});
+
 function frame(now){
  const dt=PAUSED?0:Math.min((now-prev)/1000,.1);prev=now;
  if(BT){battleTick(dt);stepParts(dt);if(COMP&&RP){RP.scene=BT.scene;RP.camera=BT.cam;if(GRADE)GRADE.uniforms.night.value=0;COMP.render()}else R.render(BT.scene,BT.cam);if(MUS)MUS.muted=muted||adMute;requestAnimationFrame(frame);return}
@@ -1312,7 +1487,7 @@ function frame(now){
  carts.forEach(C=>{const L=C.L;
   if(C.st==='load'){if(moveTo(C,L.cartP.x,L.cartP.z,7*B*(1+.15*LV(L.i,'cart')),dt)){while(L.out>0&&C.items.length<10+5*LV(L.i,'cart')&&(!S.mgr||cnt(S.depot,L.i)+C.items.length<Math.ceil(tgt(L.i)*1.5))){L.out--;C.items.push({t:'b',o:L.i})}
     if(C.items.length>=10+5*LV(L.i,'cart')||(C.items.length&&(C.w+=dt)>2)){C.st='go';C.w=0}}}
-  else if(moveTo(C,(L.O.x<0?-3.6:3.6),DEPZ-1.2+(L.i>>1)*.8,7*B*(1+.15*LV(L.i,'cart')),dt)){while(C.items.length&&S.depot.length<depCap())S.depot.push(toStock(C.items.pop()));if(C.items.length&&now()-depFullT>20000){depFullT=now();banner(`Depot is full (${depCap()} bottles)! Expand it in Empire → Depot`,false,4)}C.st='load'}});
+  else if(moveTo(C,(L.O.x<0?-3.6:3.6),DEPZ-1.2+(L.i>>1)*.8,7*B*(1+.15*LV(L.i,'cart')),dt)){while(C.items.length&&S.depot.length<depCap())S.depot.push(toStock(C.items.pop()));if(C.items.length&&Date.now()-depFullT>20000){depFullT=Date.now();banner(`Depot is full (${depCap()} bottles)! Expand it in Empire → Depot`,false,4)}C.st='load'}});
  depotL.set(`Depot · ${S.depot.length} bottles`);crates.forEach((m,k)=>m.visible=k<Math.ceil(S.depot.length/6));
  if(S.cash>0&&near(pp,CASH.x,CASH.z,1.3)){S.coins+=S.cash;fly(pp.x,2.3,pp.z,'+'+fmt(S.cash));burst(CASH.x,.4,CASH.z,0xf5b800,16,5);SFX.coin();S.cash=0;if(S.tut===4)S.tut=5}
  // pads
@@ -1418,7 +1593,7 @@ function frame(now){
  if(!tg||S.tut>=5){const d=act.find(d=>S.coins>=d.cost*.3)||act[0];if(d)tg=d}
  if(pests.length){tg=pests.reduce((a,b)=>Math.hypot(a.g.position.x-pp.x,a.g.position.z-pp.z)<Math.hypot(b.g.position.x-pp.x,b.g.position.z-pp.z)?a:b).g.position}
  if(tg){const dx=tg.x-pp.x,dz=tg.z-pp.z;arrow.visible=Math.hypot(dx,dz)>2;arrow.position.set(pp.x,0,pp.z);arrow.rotation.y=Math.atan2(dx,dz)}else arrow.visible=false;
- $('hint').textContent=S.tut<6?HINTS[Math.min(S.tut,5)]:'';
+ $('hint').textContent=S.tut<6?HINTS[Math.min(S.tut,5)]:guideText(dt);
  // hud
  S.fullT=(S.fullT||0)-dt;stockT-=dt;if(stockT<=0){stockT=.25;for(const o in S.dem)S.dem[o]*=Math.exp(-.25/60);
   if(mgrNPC){const lo=lines.filter(l=>l.on).map(l=>l.i).filter(o=>cnt(S.depot,o)<tgt(o)/2);mgrNPC.L.set(`Manager · Lv ${S.mgr}<br><small>${lo.length?'Low: '+lo.map(o=>OILS[o].n).join(', '):'Depot balanced'}</small>`)}
