@@ -170,6 +170,7 @@ body.ontitle>:not(#title):not(#c):not(#load){visibility:hidden!important}
 .backb{border:0;background:none;color:#7a3a1a;font:800 16px "Baloo 2",sans-serif;cursor:pointer;min-height:36px;padding:0 4px}
 .fban{display:flex;align-items:center;gap:12px;border-radius:16px;padding:10px 12px;margin:4px 0 6px;background:linear-gradient(90deg,color-mix(in srgb,var(--oc) 35%,#fff8e6),#fff8e6);border:2px solid color-mix(in srgb,var(--oc) 60%,#ecd9a8)}
 .fban b{display:block;font-size:20px;line-height:1.1}.fban small{display:block;color:#5a3a1e;font-size:13px;line-height:1.3}.farmt .uth .badge{width:24px;height:24px;top:-4px;left:-4px}.fic.big{width:62px;height:62px;border-radius:16px;display:grid;place-items:center;flex:none}.fic.big svg{width:52px;height:52px}
+.life{background:#eef7ff;border:2px solid #9fd0ff;border-radius:12px;padding:8px 10px;margin:8px 0;text-align:left;font-size:13px}.life .fresh{display:flex;flex-direction:column;gap:2px;margin:4px 0}.life .fresh i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.life small{color:#5a6b7a}
 .ugrid.two{grid-template-columns:1fr 1fr}.ut.live{border-color:#5cbf4a;background:#f0ffe9}
 .seg button .ci{width:16px;height:16px}
 .rav{width:34px;height:34px;border-radius:50%;background:var(--c);padding:4px;flex:none;display:grid;place-items:center}.rav svg{width:100%;height:100%}
@@ -366,7 +367,7 @@ body.inbattle #hud,body.inbattle .bar,body.inbattle #menu,body.inbattle #hint{di
 <small id="tNote">Guest games start fresh every time and are not saved. Log in to keep your progress.</small></div>
 <div id="tAcc" hidden><div id="tList"></div><input id="pname" maxlength="18" placeholder="Choose a player name" aria-label="Player name" autocomplete="nickname"><button class="tb go" id="tGo"></button><p id="tMsg"></p><button class="tb" id="tBack">Back</button></div>
 <small class="ctl">Drag to move · WASD or arrow keys on a computer</small></div></div>
-<div id="sp" hidden><div class="box"><h2>Shop inventory</h2><p id="spSub"></p><div class="meter"><b id="spBar"></b></div><table><thead><tr><th>Oil</th><th>Shelf</th><th>Depot</th><th>Press</th><th>Want</th><th>Expiring</th><th>Target</th></tr></thead><tbody id="spRows"></tbody></table><button id="spExp" class="exp"></button><button id="spDone">Close</button></div></div>
+<div id="sp" hidden><div class="box"><h2>Shop inventory</h2><p id="spSub"></p><div class="meter"><b id="spBar"></b></div><table><thead><tr><th>Oil</th><th>Shelf</th><th>Depot</th><th>Press</th><th>Want</th><th>Old</th><th>Target</th></tr></thead><tbody id="spRows"></tbody></table><div id="spLife" class="life"></div><button id="spExp" class="exp"></button><button id="spDone">Close</button></div></div>
 <div id="hp" hidden><div class="box"><h2>Shop helper</h2><p>The helper carries oil from the depot to the shop. Set the order it fetches oils, how many of each to carry per trip, and the most of each oil allowed on the shop shelf.</p><div class="chips" id="hpChips"></div><button id="hpDone">Done</button></div></div>
 <div id="hint"></div>
 <div id="joy"><i></i></div>
@@ -688,7 +689,8 @@ function rescue(x,toShelf=true){
  if(toShelf&&S.counter.length<shopCap()&&cnt(S.counter,x.o)<capOf(x.o)&&demand(x.o)+demRate(x.o)>0){S.counter.push(x);rsc.shelf++;return true}
  return false}
 setInterval(()=>{const n=rsc.shelf+rsc.export+rsc.branch;if(n>=3){const p=[];if(rsc.shelf)p.push(`${rsc.shelf} to the shelf`);if(rsc.export)p.push(`${rsc.export} to the export order`);if(rsc.branch)p.push(`${rsc.branch} to branch shops`);banner(`Manager saved ${n} bottles close to expiry: ${p.join(', ')}`,true,3);rsc={shelf:0,export:0,branch:0}}},8000);
-function ageStock(dt){[[S.counter,1,SHOP],[S.depot,S.cold?.4:1,{x:0,z:DEPZ}]].forEach(([arr,rate,at])=>{
+const coldL=()=>Math.max(S.coldLvl||0,S.cold?1:0),AGE={shop:()=>1/(1+.25*coldL()),depot:()=>1/(1+1.5*coldL()),branch:()=>.5/(1+.5*coldL())},freshT=(o,w)=>LIFE[o]/AGE[w](),mmss=t=>`${Math.floor(t/60)}:${String(Math.round(t%60)).padStart(2,'0')}`,coldCost=()=>nice(hiP()*500*2.3**coldL());
+function ageStock(dt){[[S.counter,AGE.shop(),SHOP],[S.depot,AGE.depot(),{x:0,z:DEPZ}]].forEach(([arr,rate,at])=>{
  for(let k=arr.length-1;k>=0;k--){const x=arr[k];x.e-=dt*rate;
   if(S.mgr>=1&&x.e>0&&x.e<LIFE[x.o]*(arr===S.depot?.3:.15)&&rescue(x,arr===S.depot)){arr.splice(k,1);continue}
   if(S.mgr>=2&&x.e>0&&x.e<LIFE[x.o]*.05){arr.splice(k,1);const v=Math.max(1,Math.round(OILS[x.o].p*SALEM()*clearPct()));S.coins+=v;earn(v);clrN++;clrC+=v;continue}
@@ -932,7 +934,7 @@ function openBranch(id){S.br[id]={lvl:1,tl:0,stock:[],sold:0,missed:0,earn:0,r:3
 let brT=0,brAcc=0;
 function tickBranches(dt,rush){const on=lines.filter(l=>l.on);brT-=dt;brAcc+=dt;const check=brT<=0;if(check)brT=.5;
  for(const id in S.br){const b=fixBranch(S.br[id]),x=cityById(id);if(!x)continue;
-  if(check){for(let k=b.stock.length-1;k>=0;k--){const it=b.stock[k];if(it.e==null)it.e=LIFE[it.o];it.e-=brAcc*.5;if(it.e<=0){b.stock.splice(k,1);const loss=Math.ceil(OILS[it.o].p*.5);S.coins=Math.max(0,S.coins-loss);S.lost=(S.lost||0)+loss;expN++;expC+=loss;expAt=SHOP;resetGoal('noexp')}}}
+  if(check){for(let k=b.stock.length-1;k>=0;k--){const it=b.stock[k];if(it.e==null)it.e=LIFE[it.o];it.e-=brAcc*AGE.branch();if(it.e<=0){b.stock.splice(k,1);const loss=Math.ceil(OILS[it.o].p*.5);S.coins=Math.max(0,S.coins-loss);S.lost=(S.lost||0)+loss;expN++;expC+=loss;expAt=SHOP;resetGoal('noexp')}}}
   const sell=on.filter(l=>b.send[l.i]!==false);if(b.live&&b.stock.length&&sell.length)b.cT-=dt;if(b.live&&b.cT<=0&&b.stock.length&&sell.length){b.cT=(6/(1+.35*(b.lvl-1)))/(1+.3*Math.min(20,S.up.adv||0))/(rush?2:1)/(b.r/3)*(.6+Math.random()*.8);
    const want=Math.random()<.5?sell[sell.length-1].i:sell[Math.floor(Math.random()*sell.length)].i,n=1+Math.floor(Math.random()*3);let got=0;S.dem[want]=(S.dem[want]||0)+n;
    while(got<n){const j=oldestIdx(b.stock,want);if(j<0)break;b.stock.splice(j,1);got++}
@@ -943,7 +945,7 @@ function tickBranches(dt,rush){const on=lines.filter(l=>l.on);brT-=dt;brAcc+=dt;
   b.trs.forEach((tr,ti)=>{const g=truckMesh(id+'#'+ti);
    if(tr.st==='idle'&&check){const ok=on.filter(l=>b.send[l.i]!==false).map(l=>l.i),inTransit=b.trs.reduce((s2,t)=>s2+t.load.length,0);
     if(ok.length&&b.stock.length+inTransit<brCap(b)*.85){const nw=on[on.length-1].i,wt=o=>.5/on.length+(o===nw?.5:0),tw=ok.reduce((a,o)=>a+wt(o),0);
-     for(const o of ok){const per=Math.ceil(brCap(b)*wt(o)/tw);let need=per-cnt(b.stock,o)-b.trs.reduce((s2,t)=>s2+cnt(t.load,o),0);while(need-->0&&tr.load.length<trCap(b)){const j=oldestIdx(S.depot,o);if(j<0)break;tr.load.push(S.depot.splice(j,1)[0])}}
+     for(const o of ok){const per=Math.ceil(brCap(b)*wt(o)/tw);let need=per-cnt(b.stock,o)-b.trs.reduce((s2,t)=>s2+cnt(t.load,o),0);while(need-->0&&tr.load.length<trCap(b)){const a=oldestIdx(S.counter,o);if(a>=0){tr.load.push(S.counter.splice(a,1)[0]);continue}const j=oldestIdx(S.depot,o);if(j<0)break;tr.load.push(S.depot.splice(j,1)[0])}}
      if(tr.load.length){tr.st='out';tr.t=tr.T=T2}}}
    else if(tr.st==='out'){tr.t-=dt;if(tr.t<=0){if(!b.live){b.live=true;banner(x.n+' branch got its first delivery and is open for business',true,3)}
     while(tr.load.length&&b.stock.length<brCap(b))b.stock.push(tr.load.shift());tr.st='back';tr.t=tr.T=T2}}
@@ -1084,7 +1086,8 @@ function hubItems(){const it=[],on=lines.filter(l=>l.on);
  if(shopCap()<1000&&S.tut>=6)it.push({g:'shop',a:'xs',ic:'store',t:'Bigger shop',lv:S.shopLvl,w:`Shelf ${shopCap()} → ${shopCap(S.shopLvl+1)} bottles · +2 can queue`,c:expCost()-EXP.paid});
  if(depCap()<5000)it.push({g:'shop',a:'dx',ic:'depot',t:'Bigger depot',lv:S.depLvl||0,w:`Holds ${depCap()} → ${depCap((S.depLvl||0)+1)} bottles`,c:depCost()});
  UPS.forEach(u=>{const lv=S.up[u.id]||0;if(S.tut>=6&&lv<u.max&&u.req())it.push({g:'shop',a:'u:'+u.id,ic:UIC[u.id]||'up',t:u.name,lv,w:u.what,c:u.cost(lv)-(u.paid||0)})});
- SEQ.forEach(d=>{const gi={bag:['bag','Carry more bottles and seeds yourself'],seller:['helper','A helper stocks your shelf for you'],scooter:['scooter','You move 50% faster'],cold:['cold','Bottles stay fresh much longer']}[d.kind];if(gi&&!S.bought.includes(d.id)&&lines[d.req].on)it.push({g:'shop',a:'pad:'+d.id,ic:gi[0],t:d.name,w:gi[1],c:d.cost-(d.paid||0)})});
+ SEQ.forEach(d=>{const gi={bag:['bag','Carry more bottles and seeds yourself'],seller:['helper','A helper stocks your shelf for you'],scooter:['scooter','You move 50% faster'],cold:['cold','Depot bottles stay fresh 2.5× longer; level it up later']}[d.kind];if(gi&&!S.bought.includes(d.id)&&lines[d.req].on)it.push({g:'shop',a:'pad:'+d.id,ic:gi[0],t:d.name,w:gi[1],c:d.cost-(d.paid||0)})});
+ if(coldL()>=1){const l=coldL(),o=lines.filter(q=>q.on).slice(-1)[0].i,nx=()=>{S.coldLvl=l+1;const a=[freshT(o,'shop'),freshT(o,'depot')];S.coldLvl=l;return a};const n=nx();it.push({g:'shop',a:'cs',ic:'cold',t:'Cold storage',lv:l,w:`Fresh longer · shop ${mmss(freshT(o,'shop'))}→${mmss(n[0])} · depot ${mmss(freshT(o,'depot'))}→${mmss(n[1])}`,c:coldCost()})}
  if(S.mgr<MGR.length)it.push({g:'shop',a:'m:'+S.mgr,ic:'manager',t:'Depot manager',lv:S.mgr,w:MGR[S.mgr].n,c:mgrCost(S.mgr)});
  on.forEach(L=>FLV.forEach(f=>{const l=LV(L.i,f.k);if(f.k==='cart'&&!L.cart)return;if(f.k[0]==='f'&&f.k!=='fert'&&!S.bought.includes('farmer'+L.i))return;if(f.k==='fhire'&&l>=3)return;
   it.push({g:'farm:'+L.i,a:`f:${L.i}:${f.k}`,ic:UIC[f.k]||'plots',t:f.n,lv:l,w:f.w,c:flvCost(L.i,f.k,l),o:L.i,k:f.k})}));
@@ -1138,6 +1141,7 @@ function hubAct(a){const [t,v]=a.split(':');
  if(t==='go'){$('hub').hidden=true;if(v==='mandi'){$('mkW').hidden=false;drawMandi(true)}else if(v==='raid'){$('raidP').hidden=false;drawRaid()}else if(v==='helper'){drawHelper();$('hp').hidden=false}else{ETAB=v;$('emp').hidden=false;drawEmp(true)}return}
  if(t==='ft'){HTAB='farm:'+v;drawHub(true);$('hub').querySelector('.box').scrollTop=0;return}
  if(t==='unl'||t==='pad'){const d=SEQ.find(x=>x.id===(t==='unl'?'line'+v:v));if(d&&!S.bought.includes(d.id)){const c=d.cost-(d.paid||0);if(S.coins>=c){S.coins-=c;d.paid=0;buy(d);banner(t==='unl'?`${OILS[+v].n} farm unlocked!`:`${d.name} ready`,true,2.5);if(t==='unl')HTAB='farm:'+v}}drawHub(true);return}
+ if(t==='cs'){const c=coldCost();if(S.coins>=c){S.coins-=c;S.coldLvl=coldL()+1;SFX.buy();banner(`Cold storage level ${S.coldLvl}: bottles stay fresh longer`,true,3)}drawHub(true);return}
  if(t==='xs'){const c=expCost()-EXP.paid;if(S.coins>=c&&shopCap()<1000){S.coins-=c;expandShop()}}
  else if(t==='u'){const u=UPS.find(q=>q.id===v),lv=S.up[u.id]||0,c=u.cost(lv)-(u.paid||0);if(S.coins>=c&&lv<u.max){S.coins-=c;u.paid=0;S.up[u.id]=lv+1;u.on(lv+1);SFX.buy();burst(u.x,.6,u.z,0x7cc0ff,24,6);banner(`${u.name} upgraded to level ${lv+1}`,true,2.5)}}
  else empAct(a,null);
@@ -1233,7 +1237,7 @@ $('gLogin').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if
 function drawStock(){const on=lines.filter(l=>l.on),n=S.counter.length;
  const SC=shopCap();$('stockN').textContent=`${n}/${SC}`;drawExp();if($('sp').hidden)return;
  $('spSub').textContent=n>=SC?'Counter is full. Customers must buy before more can go on.':n===0?'Counter is empty. Customers are waiting for oil.':`${n} of ${SC} counter spaces filled`;
- $('spSub').textContent+=` · Oil expires after about ${LIFE[0]/60|0} min. Lost to expiry: ${fmt(S.lost||0)} coins`+(S.cold?' · Cold storage slows depot expiry':'');
+ $('spSub').textContent+=` · Lost to expiry: ${fmt(S.lost||0)} coins`;{const on2=lines.filter(q=>q.on);$('spLife').innerHTML=`<b>${ic('cold','ci')}Stays fresh for</b> <span>(cold storage Lv ${coldL()})</span><div class="fresh">${on2.map(q=>`<span><i style="background:#${q.o.oc.toString(16).padStart(6,'0')}"></i>${q.o.n}: shop ${mmss(freshT(q.i,'shop'))} · depot ${mmss(freshT(q.i,'depot'))}${Object.keys(S.br).length?` · branch ${mmss(freshT(q.i,'branch'))}`:''}</span>`).join('')}</div><small>Customers and trucks always take the oldest bottles first. Upgrade cold storage in Upgrades → Shop &amp; depot.</small>`}
  $('spBar').style.width=n/SC*100+'%';
  const want=i=>custs.filter(c=>c.st==='in'&&c.want===i).reduce((s,c)=>s+c.n-c.got,0);
  const h=on.map(l=>{const c=cnt(S.counter,l.i),w=want(l.i),old=oldCount(S.counter,l.i)+oldCount(S.depot,l.i);
@@ -1268,13 +1272,13 @@ const arrow=new T.Group();scene.add(arrow);const ac=mesh(new T.ConeGeometry(.3,.
 const HINTS=['Walk into the ripe mustard to harvest it','Carry the seeds to the yellow pad at the press','Pick up oil bottles from the blue pad','Stock the shop counter. Customers buy the oil in their bubble before their patience runs out','Walk over the cash to collect it','Stand on a yellow pad to buy upgrades'];
 
 // ---------- save
-function snap(){return {gd:S.gd||{},seen:S.seen||{},ips:S.ips||0,capFix:1,depLvl:S.depLvl||0,mk:S.mk||null,pq:lines.map(l=>l.q),rx:S.rx||null,mgr:S.mgr,dem:S.dem,login:S.login,wheel:S.wheel,br:S.br,user:USER||'',name:S.name||'',camp:S.camp,ts:Date.now(),seeds:S.seeds,runEarned:S.runEarned,life:S.life,lv:S.lv,bottle:S.bottle,def:S.def,decor:S.decor,outfit:S.outfit,owned:S.owned||[0],ct:S.ct,offers:S.offers,troph:S.troph,up:S.up,goals:S.goals,streak:S.streak||0,streakDay:S.streakDay||'',coins:S.coins,cash:S.cash,counter:S.counter,bought:S.bought,rating:S.rating,wave:S.wave,depot:S.depot,lost:S.lost||0,shopLvl:S.shopLvl,expPaid:EXP.paid,plan:S.plan,smart:S.smart,hv:2,paid:Object.fromEntries(SEQ.filter(d=>d.paid).map(d=>[d.id,d.paid])),tut:S.tut,lines:lines.map(L=>[L.q,L.out]),items:P.items}}
+function snap(){return {coldLvl:S.coldLvl||0,gd:S.gd||{},seen:S.seen||{},ips:S.ips||0,capFix:1,depLvl:S.depLvl||0,mk:S.mk||null,pq:lines.map(l=>l.q),rx:S.rx||null,mgr:S.mgr,dem:S.dem,login:S.login,wheel:S.wheel,br:S.br,user:USER||'',name:S.name||'',camp:S.camp,ts:Date.now(),seeds:S.seeds,runEarned:S.runEarned,life:S.life,lv:S.lv,bottle:S.bottle,def:S.def,decor:S.decor,outfit:S.outfit,owned:S.owned||[0],ct:S.ct,offers:S.offers,troph:S.troph,up:S.up,goals:S.goals,streak:S.streak||0,streakDay:S.streakDay||'',coins:S.coins,cash:S.cash,counter:S.counter,bought:S.bought,rating:S.rating,wave:S.wave,depot:S.depot,lost:S.lost||0,shopLvl:S.shopLvl,expPaid:EXP.paid,plan:S.plan,smart:S.smart,hv:2,paid:Object.fromEntries(SEQ.filter(d=>d.paid).map(d=>[d.id,d.paid])),tut:S.tut,lines:lines.map(L=>[L.q,L.out]),items:P.items}}
 function load(d){if(!d||!d.bought)return;
  S.mk=d.mk||null;S.rx=d.rx||null;if(d.pq)d.pq.forEach((v,k)=>{if(lines[k])lines[k].q=Math.min(400,v|0)});S.mgr=d.mgr||0;S.dem=d.dem||{};if(S.mgr)spawnManager();S.br=d.br||{};Object.values(S.br).forEach(fixBranch);S.login=d.login||null;S.wheel=d.wheel||null;S.camp=d.camp||null;S.name=d.name||'';S.seeds=d.seeds||0;S.runEarned=d.runEarned||0;S.life=d.life||0;S.lv=d.lv||{};S.bottle=d.bottle||0;S.def=Object.assign({power:0,dog:0,fence:0},d.def||{});
  S.decor=d.decor||[];S.decor.forEach(buildDecor);S.owned=d.owned||[0];if(d.outfit){applyOutfit(d.outfit,0);S.outfit=d.outfit}S.ct=d.ct||null;S.offers=d.offers||null;
  S.troph=d.troph||[];S.troph.forEach(k=>{if(k<TANG.length)buildTrophy(k)});if(S.def.dog)spawnDog();
  S.up=d.up||{};for(let k=0;k<(S.up.helpers||0);k++)spawnHelper();S.goals=d.goals||null;S.streak=d.streak||0;S.streakDay=d.streakDay||'';S.coins=d.coins||0;S.cash=d.cash||0;S.rating=d.rating||3;S.wave=d.wave||0;S.depot=(d.depot||[]).map(x=>typeof x==='number'?{o:x,e:LIFE[x]}:x);S.lost=d.lost||0;S.shopLvl=d.shopLvl||0;EXP.paid=d.expPaid||0;S.plan=Array.isArray(d.plan)?d.plan:[];S.smart=d.hv===2?!!d.smart:true;if(d.pick)OILS.forEach((_,i)=>{if(!d.pick.includes(i))planFor(i).carry=0});S.counter=(d.counter||[]).map(x=>typeof x==='number'?{o:x,e:LIFE[x]}:x);S.tut=d.tut||0;P.items=d.items||[];
- S.depLvl=d.depLvl||0;S.gd=d.gd||{};S.seen=d.seen||{};
+ S.depLvl=d.depLvl||0;S.coldLvl=d.coldLvl||0;S.gd=d.gd||{};S.seen=d.seen||{};
  d.bought.forEach(id=>{const def=SEQ.find(x=>x.id===id);if(def&&!S.bought.includes(id)){S.bought.push(id);apply(def)}});
  SEQ.forEach(x=>{if(d.paid&&d.paid[x.id])x.paid=d.paid[x.id]});
  (d.lines||[]).forEach((a,i)=>{if(lines[i]){lines[i].q=a[0]||0;lines[i].out=a[1]||0}});
