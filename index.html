@@ -307,7 +307,7 @@ body.inbattle #hud,body.inbattle .bar,body.inbattle #menu,body.inbattle #hint{di
 #stockBtn{pointer-events:auto;background:linear-gradient(#8a5a2b,#5e3a1a);color:#fff;border:0;border-radius:14px;padding:6px 12px;font:800 14px "Baloo 2",sans-serif;min-height:44px;box-shadow:0 3px 0 #3d2612;cursor:pointer}
 #sp{position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:8;padding:16px}
 #sp[hidden]{display:none}
-#sp .box{background:#fffcf2;border-radius:20px;padding:18px;max-width:420px;width:100%}
+#sp .box{background:#fffcf2;border-radius:20px;padding:18px;max-width:420px;width:100%;max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain}#sp #spDone{position:sticky;bottom:-18px;box-shadow:0 -8px 12px #fffcf2}
 #sp h2{margin:0 0 4px;font-size:26px;line-height:1.05}
 #sp p{margin:0 0 10px;color:#7a5a33;font-size:15px}
 #sp table{width:100%;border-collapse:collapse;font-size:14px}#sp th,#sp td{padding-inline:3px!important}
@@ -367,7 +367,7 @@ body.inbattle #hud,body.inbattle .bar,body.inbattle #menu,body.inbattle #hint{di
 <small id="tNote">Guest games start fresh every time and are not saved. Log in to keep your progress.</small></div>
 <div id="tAcc" hidden><div id="tList"></div><input id="pname" maxlength="18" placeholder="Choose a player name" aria-label="Player name" autocomplete="nickname"><button class="tb go" id="tGo"></button><p id="tMsg"></p><button class="tb" id="tBack">Back</button></div>
 <small class="ctl">Drag to move · WASD or arrow keys on a computer</small></div></div>
-<div id="sp" hidden><div class="box"><h2>Shop inventory</h2><p id="spSub"></p><div class="meter"><b id="spBar"></b></div><table><thead><tr><th>Oil</th><th>Shelf</th><th>Depot</th><th>Press</th><th>Want</th><th>Old</th><th>Target</th></tr></thead><tbody id="spRows"></tbody></table><div id="spLife" class="life"></div><button id="spExp" class="exp"></button><button id="spDone">Close</button></div></div>
+<div id="sp" hidden><div class="box"><button class="xclose" id="spX" aria-label="Close">×</button><h2>Shop inventory</h2><p id="spSub"></p><div class="meter"><b id="spBar"></b></div><table><thead><tr><th>Oil</th><th>Shelf</th><th>Depot</th><th>Press</th><th>Want</th><th>Old</th><th>Target</th></tr></thead><tbody id="spRows"></tbody></table><div id="spLife" class="life"></div><button id="spExp" class="exp"></button><button id="spDone">Close</button></div></div>
 <div id="hp" hidden><div class="box"><h2>Shop helper</h2><p>The helper carries oil from the depot to the shop. Set the order it fetches oils, how many of each to carry per trip, and the most of each oil allowed on the shop shelf.</p><div class="chips" id="hpChips"></div><button id="hpDone">Done</button></div></div>
 <div id="hint"></div>
 <div id="joy"><i></i></div>
@@ -1244,7 +1244,7 @@ function drawStock(){const on=lines.filter(l=>l.on),n=S.counter.length;
   return `<tr><td><i style="background:#${l.o.oc.toString(16).padStart(6,'0')}"></i>${l.o.n}</td><td class="${w>c?'warn':''}">${c}</td><td>${cnt(S.depot,l.i)}</td><td>${l.out}</td><td>${w}</td><td class="${old?'warn':''}">${old}</td><td>${skuT(l.i)} · ${Math.round((skuShare()[l.i]||0)*100)}%</td></tr>`}).join('');
  setHTML('spRows',h)}
 $('stockBtn').addEventListener('click',()=>{$('sp').hidden=false;drawStock()});
-$('spDone').addEventListener('click',()=>{$('sp').hidden=true});
+$('spDone').addEventListener('click',()=>{$('sp').hidden=true});$('spX').addEventListener('click',()=>{$('sp').hidden=true});$('sp').addEventListener('click',e=>{if(e.target.id==='sp')$('sp').hidden=true});
 addEventListener('pointerdown',audio);addEventListener('keydown',audio);
 // ---------- accounts: guests start fresh every time; accounts keep their progress on this device
 const AKEY=KEY+'.accounts',UKEY=n=>KEY+'.u.'+n.toLowerCase();
