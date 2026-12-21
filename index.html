@@ -128,7 +128,7 @@ body.ontitle>:not(#title):not(#c):not(#load){visibility:hidden!important}
 
 /* ===== shared big panels with icon cards ===== */
 .modal2.big .box{max-width:620px;text-align:left;padding:14px 12px}.modal2.big h2{text-align:center}
-.hubtop{display:flex;align-items:center;gap:10px;background:#2b1a08;color:#ffe9b8;border-radius:14px;padding:8px 12px;margin:8px 0}.hubtop small{display:block;line-height:1.25}.hubtop b{display:block;font-size:22px;line-height:1;color:#ffd84d}.hubtop small{font-size:13px}
+.hubtop{display:flex;align-items:center;gap:10px;background:#2b1a08;color:#ffe9b8;border-radius:14px;padding:8px 12px;margin:8px 0}.hubtop small{display:block;line-height:1.25}.qbox{margin-left:auto;text-align:center}.qbox b{font-size:18px!important}.qbox .ci{width:22px;height:22px}.hubtop b{display:block;font-size:22px;line-height:1;color:#ffd84d}.hubtop small{font-size:13px}
 .ci2{width:36px;height:36px}.ci{width:18px;height:18px;vertical-align:-3px;margin-right:3px}
 .htabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.htabs::-webkit-scrollbar{display:none}
 .htabs button{flex:none;border:2px solid #e2c98f;background:#fff8e6;color:#5a3a1e;border-radius:20px;padding:4px 12px;font:800 14px "Baloo 2",sans-serif;min-height:38px;cursor:pointer;white-space:nowrap}
@@ -663,8 +663,8 @@ function makeCart(L){const g=new T.Group();scene.add(g);g.position.set(L.cartP.x
  const pack=new T.Group();pack.position.set(0,1.2,-.5);g.add(pack);
  const C={grid:true,L,g,pack,items:[],key:'',walk:0,legL:new T.Object3D(),legR:new T.Object3D(),st:'load',w:0};carts.push(C);return C}
 // ---------- depot manager: tracks demand, holds surplus at the farms, clears old stock before it expires
-const MGR=[{n:'Hire depot manager',w:'Stops carts flooding the depot: extra oil waits safely at the farm until it is needed'},
- {n:'Clearance sales',w:'Bottles about to expire are sold off at a discount instead of being thrown away'},
+const MGR=[{n:'Hire depot manager',w:'Keeps extra oil safe at the farm, and moves bottles close to expiry to your shelf and export orders first'},
+ {n:'Branch courier',w:'Bottles close to expiry are rushed to your branch shops and sold at full price there'},
  {n:'Demand forecasting',w:'Keeps bigger stocks of your best-sellers and reserves oil for branch trucks and exports'}];
 const mgrCost=l=>nice(hiP()*300*4**l);
 const demRate=o=>(S.dem&&S.dem[o])||0;
@@ -680,13 +680,21 @@ const toStock=it=>({o:it.o,e:it.e??LIFE[it.o]});
 const oldestIdx=(arr,o)=>{let k=-1;arr.forEach((x,i)=>{if(x.o===o&&(k<0||x.e<arr[k].e))k=i});return k};
 const oldCount=(arr,o)=>arr.filter(x=>x.o===o&&x.e<LIFE[o]*.25).length;
 let expN=0,expC=0,expT=0,expAt=null;
-let clrN=0,clrC=0;
+let clrN=0,clrC=0,rsc={shelf:0,export:0,branch:0};
+// manager rescues bottles close to expiry: shelf first, then export orders, then branch shops (branch stock never expires)
+function rescue(x,toShelf=true){
+ const c=S.ct;if(c&&c.o===x.o&&c.got<c.n){c.got++;rsc.export++;return true}
+ if(S.mgr>=2)for(const id in S.br){const b=S.br[id];if(b.live&&b.send[x.o]!==false&&b.stock.length<brCap(b)){b.stock.push({o:x.o,e:Math.max(x.e,LIFE[x.o]*.25)});rsc.branch++;return true}}
+ if(toShelf&&S.counter.length<shopCap()&&cnt(S.counter,x.o)<capOf(x.o)&&demand(x.o)+demRate(x.o)>0){S.counter.push(x);rsc.shelf++;return true}
+ return false}
+setInterval(()=>{const n=rsc.shelf+rsc.export+rsc.branch;if(n>=3){const p=[];if(rsc.shelf)p.push(`${rsc.shelf} to the shelf`);if(rsc.export)p.push(`${rsc.export} to the export order`);if(rsc.branch)p.push(`${rsc.branch} to branch shops`);banner(`Manager saved ${n} bottles close to expiry: ${p.join(', ')}`,true,3);rsc={shelf:0,export:0,branch:0}}},8000);
 function ageStock(dt){[[S.counter,1,SHOP],[S.depot,S.cold?.4:1,{x:0,z:DEPZ}]].forEach(([arr,rate,at])=>{
  for(let k=arr.length-1;k>=0;k--){const x=arr[k];x.e-=dt*rate;
-  if(S.mgr>=2&&x.e>0&&x.e<LIFE[x.o]*.12){arr.splice(k,1);const v=Math.max(1,Math.round(OILS[x.o].p*SALEM()*clearPct()));S.coins+=v;earn(v);clrN++;clrC+=v;continue}
+  if(S.mgr>=1&&x.e>0&&x.e<LIFE[x.o]*(arr===S.depot?.3:.15)&&rescue(x,arr===S.depot)){arr.splice(k,1);continue}
+  if(S.mgr>=2&&x.e>0&&x.e<LIFE[x.o]*.05){arr.splice(k,1);const v=Math.max(1,Math.round(OILS[x.o].p*SALEM()*clearPct()));S.coins+=v;earn(v);clrN++;clrC+=v;continue}
   if(x.e<=0){arr.splice(k,1);const loss=Math.ceil(OILS[x.o].p*.5);
-  S.coins=Math.max(0,S.coins-loss);S.lost=(S.lost||0)+loss;resetGoal('noexp');expN++;expC+=loss;expAt=at;burst(at.x,1.2,at.z,0x6b4423,6,3)}}});
- if(clrN&&expT<=0){banner(`Manager sold ${clrN} old bottle${clrN>1?'s':''} at a discount · +${fmt(clrC)} coins`,true,2.5);clrN=0;clrC=0}
+  S.coins=Math.max(0,S.coins-loss);S.lost=(S.lost||0)+loss;S.expR=(S.expR||0)+1;resetGoal('noexp');expN++;expC+=loss;expAt=at;burst(at.x,1.2,at.z,0x6b4423,6,3)}}});
+ if(clrN&&expT<=0){banner(`${clrN} bottle${clrN>1?'s':''} nobody could take were sold cheap at the last minute · +${fmt(clrC)} coins`,false,2.5);clrN=0;clrC=0}
  expT-=dt;if(expN&&expT<=0){banner(`${expN} bottle${expN>1?'s':''} expired · −${fmt(expC)} coins`,false,2.5);fly(expAt.x,2.5,expAt.z,'−'+fmt(expC));tone(180,.25,'sawtooth',.05,.7);expN=0;expC=0;expT=2}}
 // ---------- state
 const S={mgr:0,dem:{},br:{},seeds:0,runEarned:0,life:0,lv:{},bottle:0,def:{power:0,dog:0,fence:0},decor:[],outfit:0,ct:null,offers:null,troph:[],up:{},coins:0,cash:0,counter:[],depot:[],scooter:false,bought:[],paid:{},tut:0,boost:0,cap:6,rating:3,combo:0,lastSale:0,raidT:50,raid:false,wave:0,rushT:100,rush:0,plan:[],smart:true,shopLvl:0};
@@ -727,9 +735,9 @@ setInterval(()=>{if(S.tut<6||BT)return;let items;try{items=hubItems()}catch(e){r
  UPM.forEach(m=>{if(m.tab==='shop'){m.on=items.some(x=>x.g==='shop'&&x.c>0&&S.coins>=x.c);return}const i=+m.tab.slice(5),L=lines[i];
   m.on=L.on&&(padsFor(i).some(d=>S.coins>=d.cost-(d.paid||0))||items.some(x=>x.g===m.tab&&S.coins>=x.c))})},700);
 const UPS=[
- {id:'adv',x:6.2,z:3.6,name:'Billboard',what:'+30% more customers every day, longer queue',max:1e9,cost:l=>nice(300*2.3**l),req:()=>true,on:()=>{}},
- {id:'cashier',x:4.7,z:7,name:'Faster checkout',what:'Customers buy faster, more served at once',max:1e9,cost:l=>nice(250*2.2**l),req:()=>true,on:()=>{}},
- {id:'helpers',x:6.2,z:-1.6,name:'Extra helper',what:'Another helper stocks the shelf',max:6,cost:l=>nice(1500*3**l),req:()=>S.bought.includes('seller'),on:()=>spawnHelper()},
+ {id:'adv',x:6.2,z:3.6,name:'Billboard',what:'Customers come 30% faster and +3 can queue',max:1e9,cost:l=>nice(300*2.3**l),req:()=>true,on:()=>{}},
+ {id:'cashier',x:4.7,z:7,name:'Faster checkout',what:'+1 served at once, 50% quicker, +1 can queue',max:1e9,cost:l=>nice(250*2.2**l),req:()=>true,on:()=>{}},
+ {id:'helpers',x:6.2,z:-1.6,name:'Extra helper',what:'Another helper stocks the shelf',max:10,cost:l=>nice(1500*3**l),req:()=>S.bought.includes('seller'),on:()=>spawnHelper()},
  {id:'hspeed',x:6.2,z:1,name:'Helper training',what:'Helpers walk 20% faster and carry 2 more',max:1e9,cost:l=>nice(400*2.2**l),req:()=>S.bought.includes('seller'),on:()=>{}}];
 UPS.forEach(u=>{u.g=new T.Group();u.g.position.set(u.x,0,u.z);scene.add(u.g);zone(0,0,0x8fd3ff,u.g);pulse(0x2f6fb0,u.g);u.g.visible=false;u.L=label(u.x,.8,u.z,'pad',()=>u.g.visible)});
 function spawnHelper(){const F={type:'seller',P:person([0x2f6fb0,0x7a3fb0,0x2a9d8f][npcs.filter(x=>x.type==='seller').length%3],0xd9481c),st:'get'};F.P.g.position.set(4,0,0);npcs.push(F)}
@@ -802,9 +810,10 @@ const showRewardedAd=()=>{if(!CGM)return Promise.resolve(true);return new Promis
 const cgSave=d=>{try{CGS().data.setItem('save',JSON.stringify(d))}catch(e){}};
 const cgLoad=()=>{try{return JSON.parse(CGS().data.getItem('save'))}catch(e){return null}};
 // helper plan: order, carry amount and shelf cap per oil
+const custCap=()=>Math.min(60,8+3*(S.up?.adv||0)+2*(S.shopLvl||0)+(S.up?.cashier||0)+Math.floor((S.decor?.length||0)/3)),inLine=()=>custs.filter(c=>c.st!=='out').length;
 const hcap=()=>8+2*(S.up?.hspeed||0),cnt=(arr,o)=>arr.filter(x=>(x.o??x)===o).length;
 function planFor(i){let e=S.plan.find(x=>x.o===i);if(!e){e={o:i,carry:4,cap:shopCap()};S.plan.push(e)}return e}
-const capOf=i=>planFor(i).cap;
+const capOf=i=>{const e=planFor(i);return e.man?Math.min(e.cap,shopCap()):shopCap()};
 // SKU management: every oil customers want gets at least 17.5% of the shelf; the rest follows demand
 const SKU_MIN=.175;let skuC=null,skuT0=0;
 function skuShare(){const t=performance.now();if(skuC&&t-skuT0<1000)return skuC;skuT0=t;
@@ -845,14 +854,14 @@ function drawHelper(){lines.filter(l=>l.on).forEach(l=>planFor(l.i));
  rows.map((e,k)=>{const o=OILS[e.o];return `<div class="prow"><div class="ord"><button data-a="up" data-o="${e.o}" ${k?'':'disabled'} aria-label="Move ${o.n} up">▲</button><button data-a="dn" data-o="${e.o}" ${k<rows.length-1?'':'disabled'} aria-label="Move ${o.n} down">▼</button></div>
   <div class="pn"><i style="background:#${o.oc.toString(16).padStart(6,'0')}"></i>${k+1}. ${o.n}</div>
   <div class="step"><small>Carry</small><button data-a="c-" data-o="${e.o}">−</button><b>${e.carry}</b><button data-a="c+" data-o="${e.o}">+</button></div>
-  <div class="step"><small>Shelf max</small><button data-a="m-" data-o="${e.o}">−</button><b>${e.cap}</b><button data-a="m+" data-o="${e.o}">+</button></div></div>`}).join('');helperText()}
+  <div class="step"><small>Shelf max</small><button data-a="m-" data-o="${e.o}">−</button><b>${e.man?Math.min(e.cap,shopCap()):'Auto'}</b><button data-a="m+" data-o="${e.o}">+</button></div></div>`}).join('');helperText()}
 $('helperBtn').addEventListener('click',()=>{drawHelper();$('hp').hidden=false});
 $('hpDone').addEventListener('click',()=>{$('hp').hidden=true;helperText()});
 $('hpChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const a=b.dataset.a,o=+b.dataset.o;
  if(a==='smart')S.smart=!S.smart;else{const e2=planFor(o),k=S.plan.indexOf(e2),vis=S.plan.filter(x=>lines[x.o].on);
   if(a==='up'||a==='dn'){const j=vis.indexOf(e2),t=vis[a==='up'?j-1:j+1];if(t){const kt=S.plan.indexOf(t);S.plan[k]=t;S.plan[kt]=e2}}
   if(a==='c+')e2.carry=Math.min(hcap(),e2.carry+1);if(a==='c-')e2.carry=Math.max(0,e2.carry-1);
-  if(a==='m+')e2.cap=Math.min(shopCap(),e2.cap+1);if(a==='m-')e2.cap=Math.max(0,e2.cap-1)}
+  if(a==='m+'||a==='m-'){if(!e2.man){e2.man=1;e2.cap=shopCap()}e2.cap=a==='m+'?Math.min(shopCap(),e2.cap+1):Math.max(0,e2.cap-1)}}
  drawHelper()});
 // ---------- empire: levels, bottles, defence, contracts, decor, trophies, rebirth
 const LV=(i,k)=>(S.lv[i]&&S.lv[i][k])||0;
@@ -904,7 +913,7 @@ const city=k=>k<BR.length?BR[k]:{id:'c'+k,n:MORE[k-BR.length]||'Overseas market 
 const cityById=id=>{for(let k=0;k<500;k++){const c=city(k);if(c.id===id)return c}return null};
 const hiP=()=>{const on=lines.filter(l=>l.on);return on[on.length-1].o.p};
 const brCost=x=>nice(x.b*hiP()*(1+.2*(lines.filter(l=>l.on).length-1)));
-const brCap=b=>Math.min(1000,Math.round(20*1.5**(b.lvl-1))),trCap=b=>Math.min(1000,Math.round(20*1.5**b.tl)),brUp=(x,b)=>nice(brCost(x)*.6*1.8**(b.lvl-1)),trUp=(x,b)=>nice(brCost(x)*.4*1.8**b.tl),trBuy=(x,b)=>nice(brCost(x)*.5*2.5**b.trs.length);
+const brCap=b=>Math.min(1000,Math.round(40*1.5**(b.lvl-1))),trCap=b=>Math.min(1000,Math.round(40*1.5**b.tl)),brUp=(x,b)=>nice(brCost(x)*.6*1.8**(b.lvl-1)),trUp=(x,b)=>nice(brCost(x)*.4*1.8**b.tl),trBuy=(x,b)=>nice(brCost(x)*.5*2.5**b.trs.length);
 const TPATH=[[3.9,-8.9],[8.3,-5.4],[8.4,6.2],[1.4,10.4],[1.4,54]],trucks={};
 function truckMesh(id){if(trucks[id])return trucks[id];const g=new T.Group();scene.add(g);g.visible=false;box(1.5,1.4,2.6,0xfff6e0,0,1.05,-.5,g);box(1.4,.9,1,0xd9481c,0,.8,1.25,g);box(1.2,.45,.05,0x9fdcff,0,1.05,1.76,g);
  box(1.52,.3,2.62,0xd9481c,0,.55,-.5,g);for(const[a,z]of[[-.75,1.1],[.75,1.1],[-.75,-1.2],[.75,-1.2]]){const w=cyl(.34,.24,0x222222,a,.34,z,g);w.rotation.z=Math.PI/2}
@@ -923,17 +932,17 @@ function openBranch(id){S.br[id]={lvl:1,tl:0,stock:[],sold:0,missed:0,earn:0,r:3
 let brT=0,brAcc=0;
 function tickBranches(dt,rush){const on=lines.filter(l=>l.on);brT-=dt;brAcc+=dt;const check=brT<=0;if(check)brT=.5;
  for(const id in S.br){const b=fixBranch(S.br[id]),x=cityById(id);if(!x)continue;
-  if(check){for(let k=b.stock.length-1;k>=0;k--){const it=b.stock[k];it.e-=brAcc;if(it.e<=0){b.stock.splice(k,1);const loss=Math.ceil(OILS[it.o].p*.5);S.coins=Math.max(0,S.coins-loss);S.lost=(S.lost||0)+loss;expN++;expC+=loss;expAt=SHOP;resetGoal('noexp')}}}
-  if(b.live)b.cT-=dt;if(b.live&&b.cT<=0){b.cT=(6/(1+.35*(b.lvl-1)))/(1+.3*Math.min(20,S.up.adv||0))/(rush?2:1)/(b.r/3)*(.6+Math.random()*.8);
-   const want=Math.random()<.5?on[on.length-1].i:on[Math.floor(Math.random()*on.length)].i,n=1+Math.floor(Math.random()*3);let got=0;S.dem[want]=(S.dem[want]||0)+n;
+  if(check){for(let k=b.stock.length-1;k>=0;k--){const it=b.stock[k];if(it.e==null)it.e=LIFE[it.o];it.e-=brAcc*.5;if(it.e<=0){b.stock.splice(k,1);const loss=Math.ceil(OILS[it.o].p*.5);S.coins=Math.max(0,S.coins-loss);S.lost=(S.lost||0)+loss;expN++;expC+=loss;expAt=SHOP;resetGoal('noexp')}}}
+  const sell=on.filter(l=>b.send[l.i]!==false);if(b.live&&b.stock.length&&sell.length)b.cT-=dt;if(b.live&&b.cT<=0&&b.stock.length&&sell.length){b.cT=(6/(1+.35*(b.lvl-1)))/(1+.3*Math.min(20,S.up.adv||0))/(rush?2:1)/(b.r/3)*(.6+Math.random()*.8);
+   const want=Math.random()<.5?sell[sell.length-1].i:sell[Math.floor(Math.random()*sell.length)].i,n=1+Math.floor(Math.random()*3);let got=0;S.dem[want]=(S.dem[want]||0)+n;
    while(got<n){const j=oldestIdx(b.stock,want);if(j<0)break;b.stock.splice(j,1);got++}
    if(got){const rev=Math.round(OILS[want].p*got*SALEM()*x.m*(.4+.2*b.r)*.9);S.coins+=rev;earn(rev);b.earn+=rev;b.sold+=got;track('branch',null,got)}
-   b.sr=(b.sr||0)+got;if(got<n){b.missed+=n-got;b.mr=(b.mr||0)+n-got;b.r=Math.max(1,b.r-.1);b.why=b.why||{};const w=!b.trs.length?'notruck':cnt(S.depot,want)?'truck':'depot';b.why[w]=(b.why[w]||0)+n-got;b.wo=want}else b.r=Math.min(5,b.r+.05)}
+   b.sr=(b.sr||0)+got;if(got<n){b.missed+=n-got;b.mr=(b.mr||0)+n-got;b.r=Math.max(1,b.r-.05);b.why=b.why||{};const w=!b.trs.length?'notruck':cnt(S.depot,want)?'truck':'depot';b.why[w]=(b.why[w]||0)+n-got;b.wo=want}else b.r=Math.min(5,b.r+.05)}
   if(check){b.sr=(b.sr||0)*.99;b.mr=(b.mr||0)*.99;if(b.why)for(const k in b.why)b.why[k]*=.99}
-  const T2=x.d/(1+.2*b.tl);
+  const T2=x.d*.5/(1+.25*b.tl);
   b.trs.forEach((tr,ti)=>{const g=truckMesh(id+'#'+ti);
    if(tr.st==='idle'&&check){const ok=on.filter(l=>b.send[l.i]!==false).map(l=>l.i),inTransit=b.trs.reduce((s2,t)=>s2+t.load.length,0);
-    if(ok.length&&b.stock.length+inTransit<brCap(b)){const nw=on[on.length-1].i,wt=o=>.5/on.length+(o===nw?.5:0),tw=ok.reduce((a,o)=>a+wt(o),0);
+    if(ok.length&&b.stock.length+inTransit<brCap(b)*.85){const nw=on[on.length-1].i,wt=o=>.5/on.length+(o===nw?.5:0),tw=ok.reduce((a,o)=>a+wt(o),0);
      for(const o of ok){const per=Math.ceil(brCap(b)*wt(o)/tw);let need=per-cnt(b.stock,o)-b.trs.reduce((s2,t)=>s2+cnt(t.load,o),0);while(need-->0&&tr.load.length<trCap(b)){const j=oldestIdx(S.depot,o);if(j<0)break;tr.load.push(S.depot.splice(j,1)[0])}}
      if(tr.load.length){tr.st='out';tr.t=tr.T=T2}}}
    else if(tr.st==='out'){tr.t-=dt;if(tr.t<=0){if(!b.live){b.live=true;banner(x.n+' branch got its first delivery and is open for business',true,3)}
@@ -954,7 +963,7 @@ function rebirth(){const g=seedsFor(S.runEarned);if(g<1)return;REB=true;
 function newOffers(){const on=lines.filter(l=>l.on);S.offers=[0,1,2].map(()=>{const L=on[Math.floor(Math.random()*on.length)],n=10*Math.ceil((15+Math.random()*25)*(1+.2*on.length)/10),
  T2=30*Math.round((120+Math.random()*180)/30),reward=nice(L.o.p*n*3*SALEM());return {o:L.i,n,T:T2,reward,fee:nice(reward*.2)}})}
 function tickContract(){const c=S.ct;if(!c)return;c.t-=.25;
- if(c.got<c.n){const j=oldestIdx(S.depot,c.o);if(j>=0){S.depot.splice(j,1);c.got++}}
+ if(c.got<c.n){const a=oldestIdx(S.counter,c.o);if(a>=0){S.counter.splice(a,1);c.got++}else{const j=oldestIdx(S.depot,c.o);if(j>=0){S.depot.splice(j,1);c.got++}}}
  if(c.got>=c.n){S.coins+=c.reward;earn(c.reward);track('export',null,1);banner(`Export delivered! +${fmt(c.reward)} coins`,true,3.5);SFX.buy();burst(0,2,-3.2,0xffd84d,30,7);S.ct=null;newOffers()}
  else if(c.t<=0){banner(`Export contract failed. The ${fmt(c.fee)} coin permit is lost`,false,3.5);SFX.angry();S.ct=null;newOffers()}}
 const tierV=k=>10**(4+k);
@@ -1072,7 +1081,7 @@ const ipm=()=>Math.max(0,(S.ips||0)*60);
 const eta=c=>{const need=c-S.coins;if(need<=0)return '';const r=ipm();if(r<1)return 'keep selling';const m=need/r;return m<1?'in <1 min':m<60?`in ~${Math.ceil(m)} min`:`in ~${(m/60).toFixed(1)} h`};
 const UIC={adv:'megaphone',cashier:'cash',helpers:'helper',hspeed:'speed',press:'press',fert:'fert',irr:'irr',cart:'cart',fhire:'fhire',fspd:'speed',fcap:'fcap'};
 function hubItems(){const it=[],on=lines.filter(l=>l.on);
- if(shopCap()<1000&&S.tut>=6)it.push({g:'shop',a:'xs',ic:'store',t:'Bigger shop',lv:S.shopLvl,w:`Shelf ${shopCap()} → ${shopCap(S.shopLvl+1)} bottles`,c:expCost()-EXP.paid});
+ if(shopCap()<1000&&S.tut>=6)it.push({g:'shop',a:'xs',ic:'store',t:'Bigger shop',lv:S.shopLvl,w:`Shelf ${shopCap()} → ${shopCap(S.shopLvl+1)} bottles · +2 can queue`,c:expCost()-EXP.paid});
  if(depCap()<5000)it.push({g:'shop',a:'dx',ic:'depot',t:'Bigger depot',lv:S.depLvl||0,w:`Holds ${depCap()} → ${depCap((S.depLvl||0)+1)} bottles`,c:depCost()});
  UPS.forEach(u=>{const lv=S.up[u.id]||0;if(S.tut>=6&&lv<u.max&&u.req())it.push({g:'shop',a:'u:'+u.id,ic:UIC[u.id]||'up',t:u.name,lv,w:u.what,c:u.cost(lv)-(u.paid||0)})});
  SEQ.forEach(d=>{const gi={bag:['bag','Carry more bottles and seeds yourself'],seller:['helper','A helper stocks your shelf for you'],scooter:['scooter','You move 50% faster'],cold:['cold','Bottles stay fresh much longer']}[d.kind];if(gi&&!S.bought.includes(d.id)&&lines[d.req].on)it.push({g:'shop',a:'pad:'+d.id,ic:gi[0],t:d.name,w:gi[1],c:d.cost-(d.paid||0)})});
@@ -1088,6 +1097,7 @@ function hubPicks(items){const raw=hubPicksRaw(items),now=Date.now(),has=a=>a.st
  if(!P.length){const ch=items.filter(x=>x.c>0).sort((p,q)=>p.c-q.c)[0];if(ch)P=[{...ch,why:'Cheapest upgrade right now.',p:1}]}
  return P}
 function hubPicksRaw(items){const P=[],find=a=>items.find(x=>x.a===a),on=lines.filter(l=>l.on);
+ S.expR=(S.expR||0)*.97;if(S.expR>3&&S.mgr<MGR.length&&find('m:'+S.mgr))P.push({...find('m:'+S.mgr),why:'Bottles are expiring. The manager saves them for your shelf, exports and branches.',p:85});
  const dp=S.depot.length/depCap();if(dp>=.85&&find('dx'))P.push({...find('dx'),why:`Depot ${Math.round(dp*100)}% full. Carts can't unload.`,p:100});
  if(S.counter.length>=shopCap()*.9&&find('xs'))P.push({...find('xs'),why:'Shelf almost full. Sell more with a bigger shop.',p:90});
  on.forEach(L=>{if(L.q>=20){const x=find(`f:${L.i}:press`);if(x)P.push({...x,t:`${L.o.n} press`,why:`Sacks are piling up at the ${L.o.n.toLowerCase()} press.`,p:80})}
@@ -1123,7 +1133,7 @@ function drawHub(force){const items=hubItems(),picks=hubPicks(items),key=JSON.st
  else if(HTAB.startsWith('farm:'))h+=farmDetail(+HTAB.slice(5));
  else{const list=items.filter(x=>x.g===HTAB).sort((p,q)=>p.c-q.c);h+=`<div class="ugrid">${list.map(x=>uTile(x)).join('')||'<p>Nothing to upgrade here yet.</p>'}</div>`}
  $('hubBody').innerHTML=h}
-function hubTop(){return `${ic('coin','ci2')}<div><b>${fmt(S.coins)}</b><small>Earning ~${fmt(ipm())}/min</small></div>`}
+function hubTop(){return `${ic('coin','ci2')}<div><b>${fmt(S.coins)}</b><small>Earning ~${fmt(ipm())}/min</small></div><div class="qbox">${ic('helper','ci')}<b>${inLine()}/${custCap()}</b><small>customers</small></div>`}
 function hubAct(a){const [t,v]=a.split(':');
  if(t==='go'){$('hub').hidden=true;if(v==='mandi'){$('mkW').hidden=false;drawMandi(true)}else if(v==='raid'){$('raidP').hidden=false;drawRaid()}else if(v==='helper'){drawHelper();$('hp').hidden=false}else{ETAB=v;$('emp').hidden=false;drawEmp(true)}return}
  if(t==='ft'){HTAB='farm:'+v;drawHub(true);$('hub').querySelector('.box').scrollTop=0;return}
@@ -1517,7 +1527,7 @@ function frame(now){
  lines.forEach(L=>{if(!L.on)return;
   L.plots.forEach(p=>{if(!p.on)return;p.p=Math.min(1,p.p+dt*B*(1+.2*LV(L.i,'irr'))/L.o.grow);p.crop.scale.setScalar(.25+.75*p.p);
    p.fm.color.setHex(p.p>=1?L.o.c:0x7cc04f);p.crop.position.y=.2+(p.p>=1?Math.abs(Math.sin(now/300+p.x))*.06:0)});
-  if(L.q>0){L.tm+=dt*B;L.gear.rotation.y+=dt*5;if(L.tm>=L.speed/(1+.25*LV(L.i,'press'))){L.q--;L.out=Math.min(L.out+1,60);L.tm=0}}
+  const oc=60+20*LV(L.i,'cart');if(L.q>0&&L.out<oc){L.tm+=dt*B;L.gear.rotation.y+=dt*5;if(L.tm>=L.speed/(1+.25*LV(L.i,'press'))){L.q--;L.out++;L.tm=0}}
   L.bot.forEach((m,k)=>m.visible=k<L.out);
   L.lp.set(`${L.o.n} press<br>${L.q} sacks · ${L.out} bottles`+(L.cart?'':'<br><small style="color:#ffd84d">No delivery cart yet</small>'));
  });
@@ -1583,18 +1593,18 @@ function frame(now){
  const adv=S.up.adv||0,chk=S.up.cashier||0;
  const spawnC=()=>{const want=Math.random()<.5?on[on.length-1].i:on[Math.floor(Math.random()*on.length)].i,pat=Math.max(18,30-S.wave*.5)*(1+.05*S.decor.length);
   const c={P:person([0xe76f51,0x2a9d8f,0x8e7dbe,0xf4a261,0x264653][Math.floor(Math.random()*5)],[0x222222,0xffffff,0xd9481c][Math.floor(Math.random()*3)]),st:'in',want,n:1+Math.floor(Math.random()*(nOn>1?3:2))+Math.floor(Math.random()*nOn/3),got:0,pat,max:pat,w:0};
-  c.L=label(0,0,0,'bub',()=>c.st==='in');c.P.g.position.set(-.6,0,50);custs.push(c);S.dem[want]=(S.dem[want]||0)+c.n};
- if(spawnT<=0&&custs.length<Math.min(16,7+2*adv)){spawnT=Math.max(.5,(3.4-nOn*.3)*3.5/(S.rating+.5))/(rush?2.5:1)/(1+.3*adv)/(1+.05*S.decor.length)/mkF();spawnC()}
+  c.L=label(0,0,0,'bub',()=>c.st==='in'&&(c.qi??0)<6);c.P.g.position.set(-.6,0,50);custs.push(c);S.dem[want]=(S.dem[want]||0)+c.n};
+ if(spawnT<=0&&inLine()<custCap()){spawnT=Math.max(.5,(3.4-nOn*.3)*3.5/(S.rating+.5))/(rush?2.5:1)/(1+.3*adv)/(1+.05*S.decor.length)/mkF();spawnC()}
  // ad campaign crowd: arrives fast, can push the queue well past its normal length
- if(S.camp&&S.camp.left>0){campT-=dt;if(campT<=0&&custs.length<30){campT=.45;spawnC();S.camp.left--;if(!S.camp.left)S.camp=null}}
+ if(S.camp&&S.camp.left>0){campT-=dt;if(campT<=0&&inLine()<custCap()+20){campT=.45;spawnC();S.camp.left--;if(!S.camp.left)S.camp=null}}
  let qk=0;
  custs.forEach(c=>{const cp=c.P.g.position;
   if(c.st==='out'){if(moveTo(c.P,c.ex??(c.ex=-1.6),52,c.mad?4:2.8,dt)){scene.remove(c.P.g);unlabel(c.L);c.gone=1}return}
-  const idx=qk++;const arr=moveTo(c.P,-.6,7.7+idx*1.1,2.8,dt);
-  c.pat-=dt;const f=Math.max(0,c.pat/c.max),o=OILS[c.want];
+  const idx=qk++;c.qi=idx;const ln=Math.floor(idx/14),sl=idx%14,qx=[-.6,.5,-1.7,1.6,-2.8][Math.min(4,ln)],arr=moveTo(c.P,qx,7.7+sl*1.02,2.8,dt);
+  if(arr||cp.z<7.7+sl*1.02+3)c.inq=1;if(c.inq)c.pat-=dt*(idx<3+chk+6?1:.4);const f=Math.max(0,c.pat/c.max),o=OILS[c.want];
   c.L.p.set(cp.x,2.75,cp.z);
   c.L.set(`<span class="dot" style="background:#${o.oc.toString(16).padStart(6,'0')}"></span>${c.n-c.got}× ${o.n}<div class="pat"><i style="width:${f*100}%;background:${f>.5?'#3f8f3a':f>.25?'#f5b800':'#d9481c'}"></i></div>`);
-  if(c.pat<=0){c.st='out';c.mad=1;S.rating=Math.max(1,S.rating-.5);S.combo=0;resetGoal('nolose');SFX.angry();fly(cp.x,2.6,cp.z,'Angry! −★');return}
+  if(c.pat<=0){c.st='out';c.mad=1;S.rating=Math.max(1,S.rating-.3);S.combo=0;resetGoal('nolose');SFX.angry();fly(cp.x,2.6,cp.z,'Angry! −★');return}
   if(arr){c.P.g.rotation.y=Math.PI;
    if(idx<3+chk){c.w+=dt;const k=oldestIdx(S.counter,c.want);
     if(k>=0&&c.w>.35/(1+.5*chk)){S.counter.splice(k,1);c.got++;c.w=0;c.P.items.push({t:'b',o:c.want});
